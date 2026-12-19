@@ -108,7 +108,7 @@ My own design for the flagship CRM, and the clearest example of the four princip
 <br>
 
 <a href="https://www.facebook.com/profile.php?id=61584933002822">
-  <img src="./assets/v11/footer4.svg" alt="Got a process that lives in spreadsheets? Let's turn it into a product your team actually enjoys using. NINE TAILS, Warsaw" width="100%">
+  <img src="./assets/v11/footer5.svg" alt="Got a process that lives in spreadsheets? Let's turn it into a product your team actually enjoys using. NINE TAILS, Warsaw" width="100%">
 </a>
 
 <p align="center"><sub>The NINE TAILS fox is an original mascot. Layout, icons and animation hand-coded in SVG.</sub></p>

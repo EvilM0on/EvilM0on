@@ -9,7 +9,7 @@ text{font-family:'Onest','Segoe UI',Inter,system-ui,sans-serif}
 @keyframes draw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
 .draw{animation:fadeIn 1s ease-out .2s both}
 @keyframes shine{0%{transform:translateX(-400px)}60%,100%{transform:translateX(1400px)}}
-.beat{transform-box:fill-box;transform-origin:0% 50%;animation:beat 1s ease-in-out .8s infinite}@keyframes beat{0%,50%,100%{transform:scale(1)}12%{transform:scale(1.06)}24%{transform:scale(1)}36%{transform:scale(1.04)}}</style><defs>
+.beat{transform-box:fill-box;transform-origin:0% 50%;animation:beat 3.2s ease-in-out .8s infinite}@keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.035)}30%{transform:scale(1)}45%{transform:scale(1.025)}}</style><defs>
 <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
   <stop offset="0" stop-color="#6A2817"/><stop offset=".45" stop-color="#140B10"/><stop offset="1" stop-color="#0D2156"/>
 </linearGradient>
