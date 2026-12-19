@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Generates the NINE TAILS profile SVGs."""
-import base64, os, random
+import base64, os, random, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from icons import ICON as LINE_ICONS
 from PIL import ImageFont
 _FT={}
 def tw(t, size, w=600):
@@ -30,6 +32,8 @@ text{font-family:'Onest','Segoe UI',Inter,system-ui,sans-serif}
 @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes draw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+.draw path,.draw rect,.draw circle{stroke-dasharray:420;animation:draw 2.4s ease-out .2s both}
 @keyframes shine{0%{transform:translateX(-400px)}60%,100%{transform:translateX(1400px)}}
 """
 
@@ -49,6 +53,7 @@ DEFS = """
 <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
   <stop offset="0" stop-color="#FF9E8A" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".08"/><stop offset="1" stop-color="#A9A6FF" stop-opacity=".55"/>
 </linearGradient>
+<linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9E8A"/><stop offset="1" stop-color="#A9A6FF"/></linearGradient>
 <linearGradient id="shineg" x1="0" y1="0" x2="1" y2="0">
   <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
 </linearGradient>
@@ -262,8 +267,8 @@ def project(name, tag, desc_lines, chips, accent, icon):
     body = (f'<clipPath id="cp"><rect width="{W}" height="{H}" rx="24"/></clipPath>' + frame(W, H, 24) +
             f'<g clip-path="url(#cp)"><circle cx="{W-88}" cy="82" r="130" fill="{accent}" opacity=".08"/>'
             f'<rect width="300" height="{H}" fill="url(#shineg)" style="animation:shine 7s ease-in-out 1s infinite"/></g>'
-            f'<rect x="{W-152}" y="26" width="120" height="120" rx="28" fill="{accent}" opacity=".18" style="filter:blur(0)"/>'
-            f'<image href="data:image/webp;base64,{b64(os.path.join(ICONDIR, icon + ".webp"))}" x="{W-148}" y="22" width="120" height="120" style="animation:drift 6s ease-in-out infinite"/>'
+            f'<rect x="{W-152}" y="26" width="120" height="120" rx="28" fill="#ffffff" fill-opacity=".04" stroke="{accent}" stroke-opacity=".35"/>'
+            f'<g transform="translate({W-140} 38)" fill="none" stroke="url(#ig)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#FFC9BC" class="draw">{LINE_ICONS[icon]}</g>'
             f'<text x="36" y="58" font-size="13" font-weight="600" letter-spacing="3.5" fill="{accent}">{tag}</text>'
             f'<text x="36" y="102" font-size="30" font-weight="800" fill="#F7F1F9">{name}</text>'
             + d + c)
@@ -281,7 +286,7 @@ ICONS = {
 
 def footer():
     W, H = 1280, 380
-    art = b64(os.path.join(B, 'moon.jpg'))
+    art = b64(os.path.join(B, 'moon2.jpg'))
     body = ('<defs><linearGradient id="fadeF" x1="0" y1="0" x2="1" y2="0">'
             '<stop offset="0" stop-color="#0b070c" stop-opacity=".6"/><stop offset=".55" stop-color="#0b070c" stop-opacity=".2"/>'
             '<stop offset=".75" stop-color="#0b070c" stop-opacity="0"/></linearGradient>'
@@ -342,8 +347,8 @@ def game_preview():
     path = f'M{xs[0]} {py} ' + ' '.join(f'Q{(xs[i]+xs[i+1])/2} {py-190} {xs[i+1]} {py}' for i in range(3))
     kt = '0;.16;.24;.42;.50;.68;.76;.96;1'
     kp = '0;0;.3333;.3333;.6667;.6667;1;1;1'
-    caps = [('Jump in 3 seconds', 0, 16), ('3.04 s  ·  PERFECT  ·  next: 5 seconds', 24, 42),
-            ('4.91 s  ·  GREAT  ·  next: 2 seconds', 50, 68), ('Clean run  ·  3 of 3', 76, 96)]
+    caps = [('Jump in 3 seconds', 0, 16), ('3.01 s  ·  PERFECT  ·  next: 5 seconds', 24, 42),
+            ('4.98 s  ·  GREAT  ·  next: 2 seconds', 50, 68), ('Clean run  ·  3 of 3', 76, 96)]
     css = ''
     capsvg = ''
     for i, (t, a, b) in enumerate(caps):
@@ -361,10 +366,95 @@ def game_preview():
             '<g class="play"><rect x="986" y="318" width="250" height="44" rx="22" fill="#FF9E8A"/>'
             '<path d="M1012 330 L1012 350 L1029 340 Z" fill="#140B10"/>'
             '<text x="1124" y="347" text-anchor="middle" font-size="17" font-weight="800" fill="#140B10">PLAY FOX JUMP</text></g>'
-            '<text x="64" y="349" font-size="15" fill="#CFC7DA">Hear a number from 1 to 5, count it in your head, press twice. Land 3 platforms in a row.</text>')
+            '<text x="64" y="349" font-size="15" fill="#CFC7DA">See a number from 1 to 5, count it in your head, press twice. ±0.05 s to land. 3 platforms in a row.</text>')
     return svg(W, H, body, css)
 
 if __name__ == '__main__':
     with open(os.path.join(OUT, 'game.svg'), 'w') as f:
         f.write(game_preview())
     print('game.svg written')
+
+# ---------------------------------------------------------------- ask your firm
+def ask_panel():
+    W, H = 1280, 770
+    css = ''
+    def fade(cls, d):
+        return f'.{cls}{{animation:fadeUp .6s ease-out {d:.2f}s both}}'
+    body = frame(W, H) + stars(W, 200, 30, 33)
+    body += ('<g class="h1"><rect x="64" y="58" width="26" height="3" rx="1.5" fill="url(#tail)"/>'
+             '<text x="102" y="64" font-size="14" font-weight="600" letter-spacing="5" fill="#FFB3A3">ASK YOUR FIRM · PRIVATE BY DESIGN</text></g>'
+             '<text class="h2" x="62" y="128" font-size="52" font-weight="800" fill="#F7F1F9">Ask <tspan fill="url(#tail)">your firm.</tspan></text>'
+             '<text class="h3" x="64" y="166" font-size="17" fill="#CFC7DA">Staff ask plain questions about today’s work, deadlines and accounting. The answer is put together</text>'
+             '<text class="h3" x="64" y="190" font-size="17" fill="#CFC7DA">by the firm’s own server, only from what the asker is cleared to see. No AI model reads client data.</text>')
+    css += fade('h1', 0) + fade('h2', .15) + fade('h3', .3)
+    # ---- left: the conversation
+    L = 64
+    body += (f'<rect x="{L}" y="226" width="560" height="420" rx="22" fill="#0b070c" fill-opacity=".55" stroke="#ffffff" stroke-opacity=".10"/>'
+             f'<g class="q1"><rect x="{L+24}" y="250" width="236" height="38" rx="19" fill="#3D7BFF"/>'
+             f'<text x="{L+142}" y="275" text-anchor="middle" font-size="15.5" font-weight="600" fill="#fff">What’s burning today?</text></g>'
+             f'<text class="a1" x="{L+24}" y="324" font-size="21" font-weight="800" fill="#F7F1F9">3 cases need action today.</text>')
+    css += fade('q1', .6) + fade('a1', 1.2)
+    rows = [('Case A-104', 'Legal stay ends · client must file', 'overdue 3 d', '#FF6B5E'),
+            ('Case A-117', 'Stamp duty 440 PLN for the application', 'overdue 2 d', '#FF6B5E'),
+            ('Case A-121', 'Conflict of interest waiting for a decision', 'decide', '#F4B860')]
+    y = 344
+    for i, (who, what, tag, col) in enumerate(rows):
+        tw_ = 22 + tw(tag, 12.5)
+        body += (f'<g class="r{i}"><rect x="{L+24}" y="{y}" width="512" height="50" rx="12" fill="#ffffff" fill-opacity=".045"/>'
+                 f'<text x="{L+42}" y="{y+21}" font-size="14.5" font-weight="800" fill="#8FB0FF">{who}</text>'
+                 f'<text x="{L+42}" y="{y+40}" font-size="13.5" fill="#CFC7DA">{what}</text>'
+                 f'<rect x="{L+520-tw_}" y="{y+14}" width="{tw_:.0f}" height="24" rx="12" fill="{col}" fill-opacity=".16"/>'
+                 f'<text x="{L+520-tw_/2:.0f}" y="{y+31}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{col}">{tag}</text></g>')
+        css += fade(f'r{i}', 1.5 + i * .18)
+        y += 58
+    body += (f'<g class="q2"><rect x="{L+24}" y="{y+8}" width="268" height="38" rx="19" fill="#3D7BFF"/>'
+             f'<text x="{L+158}" y="{y+33}" text-anchor="middle" font-size="15.5" font-weight="600" fill="#fff">Show me client PESEL 9…</text></g>'
+             f'<g class="a2"><rect x="{L+24}" y="{y+58}" width="512" height="56" rx="12" fill="#3D7BFF" fill-opacity=".10" stroke="#3D7BFF" stroke-opacity=".4"/>'
+             f'<text x="{L+42}" y="{y+80}" font-size="14.5" font-weight="800" fill="#F7F1F9">PESEL •••••••••••  ·  not shown in answers</text>'
+             f'<text x="{L+42}" y="{y+100}" font-size="13.5" fill="#CFC7DA">Identity numbers open only inside the case, for roles cleared to see documents.</text></g>')
+    css += fade('q2', 2.4) + fade('a2', 2.9)
+    # ---- right: the layers
+    R = 660
+    layers = [('Identity', 'Password, TOTP two-factor, brute-force lock, bot check'),
+              ('Role', 'Eight roles. The server, not the screen, decides every read and write'),
+              ('Scope', 'You see your cases and your team’s. Cases never mix'),
+              ('Document wall', 'Passport, PESEL, records and scans only for cleared roles'),
+              ('Answer filter', 'ID numbers are cut from answers, briefings, alerts, file names'),
+              ('AI air gap', 'Answers are computed by the CRM’s own code, never by an AI model')]
+    body += f'<text x="{R}" y="248" font-size="14" font-weight="600" letter-spacing="4" fill="#FFB3A3">SIX LAYERS BETWEEN A QUESTION AND THE DATA</text>'
+    y = 268
+    for i, (t, d) in enumerate(layers):
+        last = i == len(layers) - 1
+        col = '#3D7BFF' if last else ['#FF9E8A', '#FFB3A3', '#F3B6C8', '#C9B8FF', '#A9A6FF'][i]
+        body += (f'<g class="l{i}"><rect x="{R}" y="{y}" width="556" height="56" rx="14" fill="{col}" fill-opacity="{.14 if last else .07}" stroke="{col}" stroke-opacity="{.7 if last else .35}"/>'
+                 f'<rect x="{R+14}" y="{y+12}" width="32" height="32" rx="9" fill="{col}" fill-opacity=".18"/>'
+                 f'<text x="{R+30}" y="{y+33}" text-anchor="middle" font-size="15" font-weight="800" fill="{col}">{i+1}</text>'
+                 f'<text x="{R+60}" y="{y+24}" font-size="16" font-weight="800" fill="#F7F1F9">{t}</text>'
+                 f'<text x="{R+60}" y="{y+44}" font-size="13.5" fill="#CFC7DA">{d}</text></g>')
+        css += fade(f'l{i}', .8 + i * .22)
+        y += 64
+    # flow strip
+    y += 10
+    steps = [('Question', '#FF9E8A'), ('Your clearance', '#F3B6C8'), ('Firm server', '#A9A6FF'), ('Filtered answer', '#8FB0FF')]
+    x = R
+    for i, (t, col) in enumerate(steps):
+        w = 24 + tw(t, 13.5)
+        body += (f'<g class="f{i}"><rect x="{x}" y="{y}" width="{w:.0f}" height="30" rx="15" fill="{col}" fill-opacity=".12" stroke="{col}" stroke-opacity=".5"/>'
+                 f'<text x="{x+w/2:.0f}" y="{y+20}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#EFE8F4">{t}</text></g>')
+        css += fade(f'f{i}', 2.3 + i * .15)
+        x += w
+        if i < len(steps) - 1:
+            body += f'<path class="f{i}" d="M{x+6} {y+15} H{x+18} M{x+14} {y+10} L{x+19} {y+15} L{x+14} {y+20}" stroke="#8a8197" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+            x += 26
+    body += (f'<g class="fx2"><rect x="{R}" y="{y+40}" width="190" height="30" rx="15" fill="none" stroke="#8a8197" stroke-opacity=".7" stroke-dasharray="4 4"/>'
+             f'<text x="{R+95}" y="{y+60}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#8a8197">External AI model</text>'
+             f'<path d="M{R+204} {y+48} l14 14 M{R+218} {y+48} l-14 14" stroke="#FF6B5E" stroke-width="2.2" stroke-linecap="round"/>'
+             f'<text x="{R+232}" y="{y+60}" font-size="13.5" fill="#CFC7DA">never receives client data</text></g>')
+    css += fade('fx2', 3.0)
+    body += f'<text x="{W-64}" y="{H-26}" text-anchor="end" font-size="12.5" fill="#8a8197">Concept and security model by Ihor Butenko · shown with made-up demo data</text>'
+    return svg(W, H, body, css)
+
+if __name__ == '__main__':
+    with open(os.path.join(OUT, 'ask.svg'), 'w') as f:
+        f.write(ask_panel())
+    print('ask.svg written')

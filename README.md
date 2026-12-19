@@ -44,6 +44,12 @@ I build software for businesses where paperwork, deadlines and people meet: law 
   </tr>
 </table>
 
+## 🔐 Ask your firm
+
+<img src="./assets/ask.svg" alt="Ask your firm: staff ask plain questions about today's work, deadlines and accounting. Six layers stand between a question and the data: identity, role, scope, document wall, answer filter and an AI air gap. Client data is never sent to an AI model." width="100%">
+
+My own design for the flagship CRM: a way to ask the firm questions in plain words without handing client data to anyone. Every answer is computed by the CRM's own code from the records the person is cleared to see, identity numbers are cut out before an answer is shown, and no AI model ever receives the firm's data.
+
 <details>
 <summary><b>What's inside the flagship CRM</b></summary>
 <br>
@@ -56,6 +62,7 @@ I build software for businesses where paperwork, deadlines and people meet: law 
 | **Money** | Payments and instalments per case |
 | **Security** | Server-side permissions per role, 2FA, brute-force protection, audit log |
 | **Reliability** | Realtime sync over WebSocket, offline queue, IndexedDB cache, backups to Google Drive three times a day |
+| **Ask your firm** | Plain-language questions (what's burning, deadlines this week, case briefing, who owes us) answered from the asker's own scope, behind six layers |
 | **Privacy** | GDPR / RODO by design: DPIA, data-subject request flow, retention rules |
 | **Stack** | TypeScript, Node.js 22, Express, PostgreSQL, React 19, Vite, deployed on Railway |
 
@@ -72,10 +79,10 @@ I build software for businesses where paperwork, deadlines and people meet: law 
 ## 🎮 Fox Jump
 
 <a href="https://evilm0on.github.io/EvilM0on/play/">
-  <img src="./assets/game.svg" alt="Fox Jump: hear a number from 1 to 5, count it in your head, press twice and land the fox on three floating platforms in a row. Click to play." width="100%">
+  <img src="./assets/game.svg" alt="Fox Jump: see a number from 1 to 5, count it in your head, press twice and land the fox on three floating platforms in a row. Click to play." width="100%">
 </a>
 
-<p align="center"><a href="https://evilm0on.github.io/EvilM0on/play/"><b>▶ Play in your browser</b></a> · keyboard <kbd>Space</kbd> or tap on mobile · no install</p>
+<p align="center"><a href="https://evilm0on.github.io/EvilM0on/play/"><b>▶ Play in your browser</b></a> · <kbd>Space</kbd> or tap · ±0.05 s to land · no install</p>
 
 <br>
 
@@ -83,4 +90,4 @@ I build software for businesses where paperwork, deadlines and people meet: law 
   <img src="./assets/footer.svg" alt="Got a process that lives in spreadsheets? Let's turn it into a product your team actually enjoys using. NINE TAILS, Warsaw" width="100%">
 </a>
 
-<p align="center"><sub>Artwork: the NINE TAILS fox, an original mascot. Illustrations made with Gemini, layout and animation hand-coded in SVG.</sub></p>
+<p align="center"><sub>The NINE TAILS fox is an original mascot. Layout, icons and animation hand-coded in SVG.</sub></p>

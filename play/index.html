@@ -56,7 +56,6 @@
   <div class="brand"><i></i><span>NINE TAILS · FOX JUMP</span></div>
   <div class="right">
     <div class="dots" aria-label="Progress"><b></b><b></b><b></b></div>
-    <button class="btn" id="mute" aria-label="Toggle sound">🔊</button>
   </div>
 </div>
 
@@ -77,14 +76,14 @@
   'use strict';
   // ---------- settings
   const PLATFORMS = 3;          // landings needed to win
-  const TOL = 0.25;             // seconds of error that still land the jump
-  const GRADES = [[0.05, 'PERFECT'], [0.12, 'GREAT'], [TOL, 'GOOD']];
+  const TOL = 0.05;             // seconds of error that still land the jump
+  const GRADES = [[0.02, 'PERFECT'], [0.035, 'GREAT'], [TOL, 'GOOD']];
   const WORDS = ['', 'one', 'two', 'three', 'four', 'five'];
 
   // ---------- dom
   const cv = document.getElementById('c'), cx = cv.getContext('2d');
   const $ = id => document.getElementById(id);
-  const ui = { eyebrow: $('eyebrow'), big: $('big'), sub: $('sub'), result: $('result'), best: $('best'), mute: $('mute'),
+  const ui = { eyebrow: $('eyebrow'), big: $('big'), sub: $('sub'), result: $('result'), best: $('best'),
                dots: [...document.querySelectorAll('.dots b')] };
 
   let W = 0, H = 0, DPR = 1;
@@ -106,29 +105,9 @@
     ui.best.textContent = b ? `Best clean run: ±${b.avg.toFixed(3)} s average` : 'Best clean run: —';
   }
 
-  // ---------- audio
-  let muted = false, actx = null;
-  function ac() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch {} } return actx; }
-  function tone(f, d = .12, type = 'sine', g = .07, slide = 0) {
-    if (muted) return; const a = ac(); if (!a) return;
-    const o = a.createOscillator(), v = a.createGain(), t = a.currentTime;
-    o.type = type; o.frequency.setValueAtTime(f, t);
-    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, f * slide), t + d);
-    v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.0001, t + d);
-    o.connect(v).connect(a.destination); o.start(t); o.stop(t + d + .02);
-  }
-  const sfx = {
-    tick: () => tone(660, .07, 'triangle', .05),
-    jump: () => tone(320, .32, 'sine', .08, 2.4),
-    land: () => { tone(784, .14, 'triangle', .06); setTimeout(() => tone(1175, .2, 'triangle', .05), 90); },
-    fail: () => tone(260, .55, 'sawtooth', .04, .3),
-    win:  () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, .25, 'triangle', .06), i * 120)),
-  };
-  function say(text) {
-    if (muted || !('speechSynthesis' in window)) return;
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 1; u.pitch = 1.05; speechSynthesis.speak(u); } catch {}
-  }
-  ui.mute.addEventListener('click', e => { e.stopPropagation(); muted = !muted; ui.mute.textContent = muted ? '🔇' : '🔊'; if (muted && 'speechSynthesis' in window) speechSynthesis.cancel(); });
+  const sfx = { tick() {}, jump() {}, land() {}, fail() {}, win() {} };  // silent game
+  const say = () => {};
+  const ac = () => {};
 
   // ---------- fox sprite
   const fox = new Image(); fox.src = 'fox.webp';
@@ -216,9 +195,9 @@
     const j = jump; jump = null;
     const g = grade(j.dev);
     const sign = j.dev >= 0 ? '+' : '−';
-    const chips = `<span class="chip">You pressed at <b>${elapsed.toFixed(2)} s</b></span>` +
+    const chips = `<span class="chip">You pressed at <b>${elapsed.toFixed(3)} s</b></span>` +
                   `<span class="chip">Target <b>${target} s</b></span>` +
-                  `<span class="chip ${j.ok ? 'good' : 'bad'}"><span class="grade">${g}</span> · ${sign}${Math.abs(j.dev).toFixed(2)} s</span>`;
+                  `<span class="chip ${j.ok ? 'good' : 'bad'}"><span class="grade">${g}</span> · ${sign}${Math.abs(j.dev).toFixed(3)} s</span>`;
     if (j.ok) {
       idx = j.toIdx; devs.push(Math.abs(j.dev)); setDots(); sfx.land(); landT = t;
       burst(fx, fy, 26);
@@ -233,7 +212,7 @@
       fall = { x: fx, y: fy, vy: 120, t0: t, rot: 0 };
       showResult(chips);
       setText('Missed', j.dev < 0 ? 'Jumped too early' : 'Jumped too late',
-              `You were off by ${Math.abs(j.dev).toFixed(2)} s. Allowed: ±${TOL.toFixed(2)} s · press <kbd>Space</kbd> to try again`);
+              `You were off by ${Math.abs(j.dev).toFixed(3)} s. Allowed: ±${TOL.toFixed(2)} s · press <kbd>Space</kbd> to try again`);
     }
   }
 
@@ -393,7 +372,7 @@
 
   addEventListener('resize', resize);
   resize(); makePlats(); showBest();
-  setText('Count in your head', 'Fox Jump', 'You will hear how many seconds to wait, from 1 to 5. Press <kbd>Space</kbd> to start counting, press again to jump. Land 3 platforms in a row.');
+  setText('Count in your head', 'Fox Jump', 'You will see how many seconds to wait, from 1 to 5. Press <kbd>Space</kbd> to start counting, press again to jump. Land 3 platforms in a row.');
   requestAnimationFrame(frame);
 })();
 </script>
