@@ -25,24 +25,24 @@ I build software for businesses where paperwork, deadlines and people meet: law 
 
 <table>
   <tr>
-    <td width="50%"><img src="./assets/cards2/legalization-crm.png" alt="Legalization CRM" width="100%"></td>
-    <td width="50%"><img src="./assets/cards2/moonspace.png" alt="MOONSPACE recruitment CRM" width="100%"></td>
+    <td width="50%"><img src="./assets/cards3/legalization-crm.png" alt="Legalization CRM" width="100%"></td>
+    <td width="50%"><img src="./assets/cards3/moonspace.png" alt="MOONSPACE recruitment CRM" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><sub>🔒 Private · demo on request</sub></td>
     <td align="center"><sub>🔒 Private · demo on request</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="./assets/cards2/intake-registry.png" alt="Intake and case registry" width="100%"></td>
-    <td width="50%"><a href="https://ralen-group-vacancies.netlify.app/"><img src="./assets/cards2/job-board.png" alt="Multilingual job board" width="100%"></a></td>
+    <td width="50%"><img src="./assets/cards3/intake-registry.png" alt="Intake and case registry" width="100%"></td>
+    <td width="50%"><a href="https://ralen-group-vacancies.netlify.app/"><img src="./assets/cards3/job-board.png" alt="Multilingual job board" width="100%"></a></td>
   </tr>
   <tr>
     <td align="center"><sub>🔒 Private · built for a Ukrainian NGO</sub></td>
     <td align="center"><sub>🌐 <a href="https://ralen-group-vacancies.netlify.app/">Live site</a></sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/cards2/sacred1rust.png" alt="Sacred on Rust" width="100%"></a></td>
-    <td width="50%"><img src="./assets/cards2/stream-overlays.png" alt="Stream overlay packs for Twitch, YouTube, Kick and TikTok Live" width="100%"></td>
+    <td width="50%"><a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/cards3/sacred-on-rust.png" alt="Sacred on Rust" width="100%"></a></td>
+    <td width="50%"><img src="./assets/cards3/stream-overlays.png" alt="Stream overlay packs for Twitch, YouTube, Kick and TikTok Live" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><sub>🦀 <a href="https://github.com/EvilM0on/sacred1rust">EvilM0on/sacred1rust</a></sub></td>
