@@ -54,6 +54,7 @@ DEFS = """
   <stop offset="0" stop-color="#FF9E8A" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".08"/><stop offset="1" stop-color="#A9A6FF" stop-opacity=".55"/>
 </linearGradient>
 <linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="96" y2="96"><stop offset="0" stop-color="#FF9E8A"/><stop offset="1" stop-color="#A9A6FF"/></linearGradient>
+<linearGradient id="igl" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#FF9E8A"/><stop offset=".5" stop-color="#F3B6C8"/><stop offset="1" stop-color="#A9A6FF"/></linearGradient>
 <linearGradient id="shineg" x1="0" y1="0" x2="1" y2="0">
   <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
 </linearGradient>
@@ -268,7 +269,7 @@ def project(name, tag, desc_lines, chips, accent, icon):
             f'<g clip-path="url(#cp)"><circle cx="{W-88}" cy="82" r="130" fill="{accent}" opacity=".08"/>'
             f'<rect width="300" height="{H}" fill="url(#shineg)" style="animation:shine 7s ease-in-out 1s infinite"/></g>'
             f'<rect x="{W-152}" y="26" width="120" height="120" rx="28" fill="#ffffff" fill-opacity=".04" stroke="{accent}" stroke-opacity=".35"/>'
-            f'<g transform="translate({W-140} 38)" fill="none" stroke="url(#ig)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#FFC9BC" class="draw">{LINE_ICONS[icon]}</g>'
+            f'<g transform="translate({W-140} 38)" fill="none" stroke="url(#ig)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" color="#FFC9BC" class="draw">{LINE_ICONS[icon]}</g>'
             f'<text x="36" y="58" font-size="13" font-weight="600" letter-spacing="3.5" fill="{accent}">{tag}</text>'
             f'<text x="36" y="102" font-size="30" font-weight="800" fill="#F7F1F9">{name}</text>'
             + d + c)
