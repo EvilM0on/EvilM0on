@@ -6,6 +6,7 @@
   <img src="https://img.shields.io/badge/based_in-Warsaw,_Poland-FF9E8A?style=for-the-badge&labelColor=140B10" alt="Based in Warsaw, Poland">
   <img src="https://img.shields.io/badge/status-open_to_projects-3D7BFF?style=for-the-badge&labelColor=140B10" alt="Open to projects">
   <a href="https://www.facebook.com/profile.php?id=61584933002822"><img src="https://img.shields.io/badge/Facebook-Ihor_Butenko-A9A6FF?style=for-the-badge&logo=facebook&logoColor=white&labelColor=140B10" alt="Facebook"></a>
+  <a href="https://t.me/thedoorsisalwaysopen"><img src="https://img.shields.io/badge/Telegram-@thedoorsisalwaysopen-FFB3A3?style=for-the-badge&logo=telegram&logoColor=white&labelColor=140B10" alt="Telegram @thedoorsisalwaysopen"></a>
   <img src="https://komarev.com/ghpvc/?username=EvilM0on&label=profile%20views&color=6A2817&style=for-the-badge" alt="Profile views">
 </p>
 
