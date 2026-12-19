@@ -622,3 +622,115 @@ if __name__ == '__main__':
     with open(os.path.join(OUT, 'ask-layers.svg'), 'w') as f:
         f.write(ask_layers())
     print('ask mockup + layers written')
+
+# ---------------------------------------------------------------- ask your firm: the catalogue of questions
+def ask_catalog():
+    W, H = 1280, 640
+    groups = [
+        ('Today', 'Summary', '#FF9E8A', ['What’s burning today?', 'What is overdue?', 'Which dates need checking?', 'What came in this week?']),
+        ('Deadlines', 'Deadline engine', '#FFB3A3', ['Deadlines this week', 'What’s due in case A-104?', 'Next step in this case', 'Filings without a deadline']),
+        ('Cases', 'Case board', '#F3B6C8', ['Open cases by stage', 'Cases standing still 14 days', 'Cases with no manager', 'Waiting for the lawyer’s check']),
+        ('Team', 'Load &amp; handover', '#C9B8FF', ['Who is overloaded?', 'Hand over a manager’s cases', 'What did we promise the client?', 'Conflicts of interest to decide']),
+        ('Money', 'Payments', '#A9A6FF', ['Who owes us?', 'What comes in this week?', 'Overdue by currency', 'Stamp duties still unpaid']),
+        ('Find &amp; brief', 'Ctrl+K · briefing', '#8FB0FF', ['Find a client by name or phone', 'Find by passport or PESEL *', 'Briefing before a call', 'The month in numbers']),
+    ]
+    css = ''
+    body = frame(W, H)
+    body += ('<text x="64" y="64" font-size="14" font-weight="600" letter-spacing="4" fill="#FFB3A3">THE CATALOGUE · 24 QUESTIONS IN 6 GROUPS</text>'
+             '<text x="64" y="104" font-size="30" font-weight="800" fill="#F7F1F9">Plain questions, <tspan fill="url(#tail)">exact answers.</tspan></text>'
+             '<text x="64" y="134" font-size="16" fill="#CFC7DA">Each question is a ready, tested recipe over the firm’s own records. Asked in any wording, it lands on the same recipe.</text>')
+    cw, gx, gy = 372, 18, 18
+    for gi, (g, src, col, qs) in enumerate(groups):
+        x = 64 + (gi % 3) * (cw + gx); y = 162 + (gi // 3) * (210 + gy)
+        css += f'.cg{gi}{{animation:fadeUp .6s ease-out {0.12*gi:.2f}s both}}'
+        body += (f'<g class="cg{gi}"><rect x="{x}" y="{y}" width="{cw}" height="210" rx="18" fill="{col}" fill-opacity=".05" stroke="{col}" stroke-opacity=".3"/>'
+                 f'<circle cx="{x+24}" cy="{y+28}" r="6" fill="{col}"/>'
+                 f'<text x="{x+40}" y="{y+34}" font-size="17" font-weight="800" fill="#F7F1F9">{g}</text>'
+                 f'<text x="{x+cw-20}" y="{y+34}" text-anchor="end" font-size="12.5" fill="#8a8197">from {src}</text>')
+        for qi, q in enumerate(qs):
+            yy = y + 52 + qi * 38
+            body += (f'<rect x="{x+16}" y="{yy}" width="{cw-32}" height="30" rx="15" fill="#ffffff" fill-opacity=".045" stroke="#ffffff" stroke-opacity=".09"/>'
+                     f'<text x="{x+32}" y="{yy+20}" font-size="14" fill="#E4DDF0">{q}</text>')
+        body += '</g>'
+    body += '<text x="64" y="618" font-size="13" fill="#8a8197">* only for roles cleared to see identity documents. Every answer respects the role and the cases of the person who asks.</text>'
+    return svg(W, H, body, css)
+
+# ---------------------------------------------------------------- ask your firm: how a question finds its answer
+def ask_engine():
+    W, H = 1280, 960
+    css = ''
+    body = frame(W, H)
+    body += ('<text x="64" y="64" font-size="14" font-weight="600" letter-spacing="4" fill="#FFB3A3">HOW A QUESTION FINDS ITS ANSWER · NO AI IN THE LOOP</text>'
+             '<text x="64" y="104" font-size="30" font-weight="800" fill="#F7F1F9">Matched by words. <tspan fill="url(#tail)">Answered by records.</tspan></text>'
+             '<text x="64" y="134" font-size="16" fill="#CFC7DA">The question is matched to a recipe from the catalogue. The data never goes anywhere to be “understood”.</text>')
+    steps = [
+        ('You ask', '#FF9E8A', ['Type or tap a question,', 'in your own words.'], '“who still owes us?”'),
+        ('Intent match', '#FFB3A3', ['Keywords and synonyms pick', 'one of 24 recipes.'], 'owes · unpaid → money.late'),
+        ('Your scope only', '#F3B6C8', ['The server has already given', 'you only your cases.'], 'case manager · 12 cases'),
+        ('Fixed formula', '#C9B8FF', ['A pre-written count runs', 'on those records.'], 'due passed, not fully paid'),
+        ('Clean answer', '#8FB0FF', ['ID numbers are cut, the reply', 'is filled into a template.'], '“1 600 PLN overdue”'),
+    ]
+    sw, gap, y0 = 214, 14, 166
+    for i, (t, col, d, ex) in enumerate(steps):
+        x = 64 + i * (sw + gap)
+        css += f'.st{i}{{animation:fadeUp .6s ease-out {0.18*i:.2f}s both}}'
+        body += (f'<g class="st{i}"><rect x="{x}" y="{y0}" width="{sw}" height="214" rx="18" fill="{col}" fill-opacity=".06" stroke="{col}" stroke-opacity=".35"/>'
+                 f'<rect x="{x+18}" y="{y0+18}" width="36" height="36" rx="11" fill="{col}" fill-opacity=".2"/>'
+                 f'<text x="{x+36}" y="{y0+42}" text-anchor="middle" font-size="17" font-weight="800" fill="{col}">{i+1}</text>'
+                 f'<text x="{x+18}" y="{y0+82}" font-size="17" font-weight="800" fill="#F7F1F9">{t}</text>'
+                 f'<text x="{x+18}" y="{y0+108}" font-size="13.5" fill="#CFC7DA">{d[0]}</text>'
+                 f'<text x="{x+18}" y="{y0+127}" font-size="13.5" fill="#CFC7DA">{d[1]}</text>'
+                 f'<rect x="{x+14}" y="{y0+150}" width="{sw-28}" height="48" rx="10" fill="#0b070c" fill-opacity=".6" stroke="#ffffff" stroke-opacity=".08"/>'
+                 f'<text x="{x+sw/2}" y="{y0+179}" text-anchor="middle" font-size="11.5" fill="#E9DDF0">{ex}</text></g>')
+        if i < 4:
+            ax = x + sw + 1
+            body += f'<path class="st{i}" d="M{ax} {y0+107} h12 M{ax+7} {y0+102} l5 5 l-5 5" stroke="#8a8197" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+    # three boxes: no match / never leaves / where it runs
+    by = 410
+    boxes = [
+        ('If nothing matches', '#F4B860', ['The CRM says it has no recipe for that,', 'shows the closest ready questions', 'and stops. It never guesses and never', 'forwards the question anywhere.']),
+        ('Never leaves the firm', '#FF7A6E', ['Client names, passports and PESEL', 'Case files, scans and chats', 'Payments and the firm’s accounts', 'The questions themselves']),
+        ('Where the answer is made', '#7EE2A8', ['On the firm’s own server and in your', 'browser, from the part of the base you', 'are cleared to see. The same question', 'always gives the same, checkable answer.']),
+    ]
+    bw = 372
+    for i, (t, col, lines) in enumerate(boxes):
+        x = 64 + i * (bw + 18)
+        css += f'.bx{i}{{animation:fadeUp .6s ease-out {0.9+0.15*i:.2f}s both}}'
+        body += (f'<g class="bx{i}"><rect x="{x}" y="{by}" width="{bw}" height="172" rx="18" fill="{col}" fill-opacity=".06" stroke="{col}" stroke-opacity=".4"/>'
+                 f'<circle cx="{x+26}" cy="{by+30}" r="6" fill="{col}"/>'
+                 f'<text x="{x+42}" y="{by+36}" font-size="17" font-weight="800" fill="#F7F1F9">{t}</text>')
+        for k, l in enumerate(lines):
+            if i == 1:
+                body += (f'<path d="M{x+22} {by+66+k*26} l8 8 M{x+30} {by+66+k*26} l-8 8" stroke="{col}" stroke-width="2" stroke-linecap="round"/>'
+                         f'<text x="{x+42}" y="{by+75+k*26}" font-size="14" fill="#E4DDF0">{l}</text>')
+            else:
+                body += f'<text x="{x+22}" y="{by+75+k*24}" font-size="14" fill="#E4DDF0">{l}</text>'
+        body += '</g>'
+    # comparison table
+    ty = 616
+    rows = [('Client data is sent to an AI provider', 'often', 'never'),
+            ('An answer can be invented', 'yes', 'no: every number is a count of real records'),
+            ('Same question, same answer', 'not always', 'always'),
+            ('Respects who may see what', 'depends on setup', 'enforced by the server, per role and case'),
+            ('ID numbers can appear in a reply', 'yes', 'no: cut out before display')]
+    body += (f'<text x="64" y="{ty+6}" font-size="14" font-weight="600" letter-spacing="4" fill="#FFB3A3">COMPARED WITH A TYPICAL AI CHAT ASSISTANT</text>'
+             f'<rect x="64" y="{ty+24}" width="1152" height="{44+len(rows)*48}" rx="18" fill="#0b070c" fill-opacity=".5" stroke="#ffffff" stroke-opacity=".1"/>'
+             f'<text x="88" y="{ty+54}" font-size="13" font-weight="600" fill="#8a8197">WHAT MATTERS</text>'
+             f'<text x="640" y="{ty+54}" font-size="13" font-weight="600" fill="#8a8197">AI CHAT ASSISTANT</text>'
+             f'<text x="852" y="{ty+54}" font-size="13" font-weight="600" fill="#FFB3A3">ASK YOUR FIRM</text>')
+    for i, (q, a, b) in enumerate(rows):
+        y = ty + 68 + i * 48
+        css += f'.tr{i}{{animation:fadeIn .5s ease-out {1.4+0.12*i:.2f}s both}}'
+        body += (f'<g class="tr{i}"><line x1="80" y1="{y}" x2="1200" y2="{y}" stroke="#ffffff" stroke-opacity=".07"/>'
+                 f'<text x="88" y="{y+30}" font-size="15" fill="#E4DDF0">{q}</text>'
+                 f'<text x="640" y="{y+30}" font-size="15" fill="#A79FB3">{a}</text>'
+                 f'<circle cx="860" cy="{y+25}" r="9" fill="#7EE2A8" fill-opacity=".18"/><path d="M855 {y+25} l3.5 3.5 l6.5 -7" stroke="#7EE2A8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+                 f'<text x="878" y="{y+30}" font-size="15" font-weight="600" fill="#F7F1F9">{b}</text></g>')
+    return svg(W, H, body, css)
+
+if __name__ == '__main__':
+    with open(os.path.join(OUT, 'ask-catalog.svg'), 'w') as f:
+        f.write(ask_catalog())
+    with open(os.path.join(OUT, 'ask-engine.svg'), 'w') as f:
+        f.write(ask_engine())
+    print('catalogue + engine written')
