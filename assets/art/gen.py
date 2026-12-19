@@ -53,7 +53,7 @@ DEFS = """
 <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
   <stop offset="0" stop-color="#FF9E8A" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".08"/><stop offset="1" stop-color="#A9A6FF" stop-opacity=".55"/>
 </linearGradient>
-<linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9E8A"/><stop offset="1" stop-color="#A9A6FF"/></linearGradient>
+<linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="96" y2="96"><stop offset="0" stop-color="#FF9E8A"/><stop offset="1" stop-color="#A9A6FF"/></linearGradient>
 <linearGradient id="shineg" x1="0" y1="0" x2="1" y2="0">
   <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
 </linearGradient>
@@ -357,8 +357,11 @@ def game_preview():
         capsvg += f'<text class="c{i}" x="{W/2}" y="104" text-anchor="middle" font-size="34" font-weight="800" fill="url(#nameg)">{t}</text>'
     css += f'@keyframes ff{{0%{{opacity:0}}2%,95%{{opacity:1}}99%,100%{{opacity:0}}}}.fx{{animation:ff {D}s linear infinite}}'
     css += '@keyframes pulse{0%,100%{opacity:.85}50%{opacity:1}}.play{animation:pulse 2.4s ease-in-out infinite}'
-    body = (frame(W, H) + stars(W, H, 60, 21) +
-            f'<circle cx="1196" cy="62" r="60" fill="#FFD9CF" opacity=".05"/><circle cx="1196" cy="62" r="24" fill="#F6E7D8" opacity=".9"/>'
+    skyimg = b64('/home/claude/evilm0on/play/sky.jpg')
+    body = (f'<clipPath id="clipg"><rect width="{W}" height="{H}" rx="28"/></clipPath>'
+            f'<g clip-path="url(#clipg)"><image href="data:image/jpeg;base64,{skyimg}" width="{W}" height="{H}" preserveAspectRatio="xMaxYMid slice"/>'
+            f'<rect width="{W}" height="{H}" fill="#0b070c" opacity=".45"/>{stars(W, H, 40, 21)}</g>'
+            f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="27" stroke="url(#edge)" stroke-width="1.5"/>'
             + ''.join(plat(x, i) for i, x in enumerate(xs)) + capsvg +
             '<text x="64" y="46" font-size="13" font-weight="600" letter-spacing="4" fill="#FFB3A3">FOX JUMP · A TINY TIMING GAME</text>'
             f'<g class="fx"><g><animateMotion dur="{D}s" repeatCount="indefinite" path="{path}" keyPoints="{kp}" keyTimes="{kt}" calcMode="linear"/>'
