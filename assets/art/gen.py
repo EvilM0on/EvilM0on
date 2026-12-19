@@ -33,7 +33,7 @@ text{font-family:'Onest','Segoe UI',Inter,system-ui,sans-serif}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes draw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
-.draw path,.draw rect,.draw circle{stroke-dasharray:420;animation:draw 2.4s ease-out .2s both}
+.draw{animation:fadeIn 1s ease-out .2s both}
 @keyframes shine{0%{transform:translateX(-400px)}60%,100%{transform:translateX(1400px)}}
 """
 
@@ -462,3 +462,163 @@ if __name__ == '__main__':
     with open(os.path.join(OUT, 'ask.svg'), 'w') as f:
         f.write(ask_panel())
     print('ask.svg written')
+
+# ---------------------------------------------------------------- ask your firm: product mockup (promo style)
+import math
+def ask_mockup():
+    W, H = 1280, 1110
+    D = 15.0  # loop, seconds
+    def win(cls, a, b, fade=.35, extra=''):
+        """visible from a to b seconds of the loop"""
+        pa, pb = a / D * 100, b / D * 100
+        fa, fb = max(0, pa - fade / D * 100), min(100, pb + fade / D * 100)
+        return (f'@keyframes k{cls}{{0%,{fa:.2f}%{{opacity:0;transform:translateY(8px)}}{pa:.2f}%,{pb:.2f}%{{opacity:1;transform:none}}'
+                f'{fb:.2f}%,100%{{opacity:0;transform:translateY(-4px)}}}}.{cls}{{opacity:0;animation:k{cls} {D}s linear infinite;{extra}}}')
+    css = ''
+    body = (f'<rect width="{W}" height="{H}" rx="28" fill="#120a10"/>'
+            f'<rect width="{W}" height="{H}" rx="28" fill="url(#askglow)"/>'
+            f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="27" stroke="url(#edge)" stroke-width="1.5"/>'
+            '<defs><radialGradient id="askglow" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#3D7BFF" stop-opacity=".16"/><stop offset="1" stop-color="#3D7BFF" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="wordg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9E8A"/><stop offset=".55" stop-color="#E3A6C8"/><stop offset="1" stop-color="#8FA0FF"/></linearGradient>'
+            '<radialGradient id="orbcore" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3D7BFF" stop-opacity=".35"/><stop offset=".7" stop-color="#3D7BFF" stop-opacity=".06"/><stop offset="1" stop-color="#3D7BFF" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="rimg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9E8A"/><stop offset=".5" stop-color="#C9A6E8"/><stop offset="1" stop-color="#8FA0FF"/></linearGradient>'
+            '<filter id="blur18" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="18"/></filter></defs>')
+    # heading
+    body += ('<text x="640" y="150" text-anchor="middle" font-size="96" font-weight="800" letter-spacing="-2" fill="#F7F1F9">Ask</text>'
+             '<text x="640" y="250" text-anchor="middle" font-size="96" font-weight="800" letter-spacing="-2" fill="url(#wordg)">your firm.</text>'
+             '<text x="640" y="304" text-anchor="middle" font-size="19" fill="#CFC7DA">Ctrl+K finds a client by name, phone or document and opens any section.</text>'
+             '<text x="640" y="332" text-anchor="middle" font-size="19" fill="#CFC7DA">The summary and the briefing answer the questions of the day. Shown here with demo data.</text>')
+    # orb: fibonacci sphere, projected, shaded by depth
+    cxo, cyo, R, N = 640, 500, 118, 520
+    dots = ''
+    tilt = .45
+    for i in range(N):
+        y = 1 - (i / (N - 1)) * 2; r = math.sqrt(1 - y * y); th = math.pi * (3 - math.sqrt(5)) * i
+        x, z = math.cos(th) * r, math.sin(th) * r
+        y2 = y * math.cos(tilt) - z * math.sin(tilt); z2 = y * math.sin(tilt) + z * math.cos(tilt)
+        if z2 < -0.15: continue
+        t = (x + 1) / 2
+        col = (int(255 * (1 - t) + 143 * t), int(158 * (1 - t) + 160 * t), int(138 * (1 - t) + 255 * t))
+        a = .25 + .75 * (z2 + .15) / 1.15
+        dots += f'<circle cx="{cxo + x * R:.1f}" cy="{cyo + y2 * R:.1f}" r="{1.3 + 1.1 * (z2 + 1) / 2:.2f}" fill="rgb{col}" opacity="{a:.2f}"/>'
+    # orb motion: slow turn always; shrink and spin faster while thinking (3.3s-5s), swell while speaking
+    pt0, pt1, ps0, ps1 = 3.3 / D * 100, 5.0 / D * 100, 5.0 / D * 100, 7.4 / D * 100
+    css += (f'@keyframes orbspin{{from{{transform:rotate(0deg)}}to{{transform:rotate(360deg)}}}}'
+            f'.orbspin{{transform-origin:{cxo}px {cyo}px;animation:orbspin 24s linear infinite}}'
+            f'@keyframes orbmode{{0%,{pt0-1:.2f}%{{transform:scale(1)}}{pt0+1:.2f}%,{pt1-1:.2f}%{{transform:scale(.82)}}'
+            f'{ps0+1.5:.2f}%{{transform:scale(1.08)}}{ps0+4:.2f}%{{transform:scale(.98)}}{ps0+6.5:.2f}%{{transform:scale(1.07)}}{ps0+9:.2f}%{{transform:scale(.99)}}{ps1:.2f}%,100%{{transform:scale(1)}}}}'
+            f'.orbmode{{transform-origin:{cxo}px {cyo}px;animation:orbmode {D}s ease-in-out infinite}}'
+            f'@keyframes orbthink{{from{{transform:rotate(0deg)}}to{{transform:rotate(720deg)}}}}'
+            f'@keyframes ring{{0%{{opacity:.0;transform:scale(1)}}10%{{opacity:.55}}100%{{opacity:0;transform:scale(1.7)}}}}')
+    rings = ''
+    for k in range(3):
+        t0 = 5.2 + k * .7
+        css += f'@keyframes rg{k}{{0%,{t0/D*100:.2f}%{{opacity:0;transform:scale(1)}}{t0/D*100+.6:.2f}%{{opacity:.5}}{(t0+1.4)/D*100:.2f}%,100%{{opacity:0;transform:scale(1.75)}}}}.rg{k}{{transform-origin:{cxo}px {cyo}px;opacity:0;animation:rg{k} {D}s ease-out infinite}}'
+        rings += f'<circle class="rg{k}" cx="{cxo}" cy="{cyo}" r="{R+6}" fill="none" stroke="url(#rimg)" stroke-width="2"/>'
+    body += (f'<circle cx="{cxo}" cy="{cyo}" r="{R*1.9}" fill="url(#orbcore)"/>' + rings +
+             f'<g class="orbmode"><g class="orbspin">{dots}</g></g>')
+    # status / question / answer (all centred under the orb)
+    body += f'<text class="s_idle" x="640" y="672" text-anchor="middle" font-size="15" fill="#8a8197">Ask a question or pick one below</text>'
+    css += win('s_idle', 0, 2.4) + win('s_idle2', 13.6, 15.4)
+    body += f'<text class="s_idle2" x="640" y="672" text-anchor="middle" font-size="15" fill="#8a8197">Ask a question or pick one below</text>'
+    q = 'What’s burning today?'; qw = 36 + tw(q, 15)
+    body += (f'<g class="s_q"><rect x="{640-qw/2:.0f}" y="648" width="{qw:.0f}" height="36" rx="18" fill="#3D7BFF"/>'
+             f'<text x="640" y="671" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">{q}</text></g>')
+    css += win('s_q', 2.9, 13.2)
+    body += '<text class="s_think" x="640" y="722" text-anchor="middle" font-size="15" fill="#E9DDF0">Looking through cases, deadlines and payments…</text>'
+    css += win('s_think', 3.3, 4.9, fade=.2)
+    lines = [('Three cases are burning today.', 726, 24), ('Most urgent: case A-104, the legal stay ended 3 days ago.', 756, 19)]
+    for i, (t, yy, fs) in enumerate(lines):
+        body += f'<text class="s_w{i}" x="640" y="{yy}" text-anchor="middle" font-size="{fs}" font-weight="{800 if i == 0 else 600}" fill="{"#F7F1F9" if i == 0 else "#E4DDF0"}">{t}</text>'
+        css += win(f's_w{i}', 5.1 + i * .9, 13.2, fade=.25)
+    # answer card
+    cx0, cy0, cw = 300, 774, 680
+    rows = [('Case A-104', 'Legal stay ended · client must file now', 'overdue 3 d', '#FF7A6E'),
+            ('Case A-117', 'Stamp duty 440 PLN for the application', 'overdue 2 d', '#FF7A6E'),
+            ('Case A-121', 'Conflict of interest waiting for a decision', 'decide', '#F4B860')]
+    card = (f'<rect x="{cx0}" y="{cy0}" width="{cw}" height="178" rx="18" fill="#1a1016" stroke="#ffffff" stroke-opacity=".10"/>'
+            f'<text x="{cx0+22}" y="{cy0+32}" font-size="16" font-weight="800" fill="#F7F1F9">Burning today: 3</text>'
+            f'<text x="{cx0+cw-22}" y="{cy0+32}" text-anchor="end" font-size="12.5" fill="#8a8197">From the summary · every case has an owner</text>')
+    body += f'<g class="s_card">{card}'
+    for i, (who, what, tag, col) in enumerate(rows):
+        yy = cy0 + 46 + i * 42; tw_ = 22 + tw(tag, 12)
+        body += (f'<g class="s_r{i}"><rect x="{cx0+14}" y="{yy}" width="{cw-28}" height="36" rx="10" fill="#ffffff" fill-opacity=".04"/>'
+                 f'<text x="{cx0+30}" y="{yy+23}" font-size="14" font-weight="800" fill="#8FB0FF">{who}</text>'
+                 f'<text x="{cx0+130}" y="{yy+23}" font-size="13.5" fill="#CFC7DA">{what}</text>'
+                 f'<rect x="{cx0+cw-28-tw_:.0f}" y="{yy+7}" width="{tw_:.0f}" height="22" rx="11" fill="{col}" fill-opacity=".16"/>'
+                 f'<text x="{cx0+cw-28-tw_/2:.0f}" y="{yy+22}" text-anchor="middle" font-size="12" font-weight="700" fill="{col}">{tag}</text></g>')
+        css += win(f's_r{i}', 7.6 + i * .25, 13.2, fade=.2)
+    body += '</g>'
+    css += win('s_card', 7.4, 13.2)
+    # chips
+    chips = ['What’s burning today?', 'Deadlines this week', 'Briefing: case A-104', 'Who owes us?']
+    widths = [30 + tw(c, 13.5) for c in chips]; total = sum(widths) + 10 * (len(chips) - 1); x = 640 - total / 2
+    for i, (c, w) in enumerate(zip(chips, widths)):
+        hl = ' class="chip0"' if i == 0 else ''
+        body += (f'<g{hl}><rect x="{x:.0f}" y="958" width="{w:.0f}" height="34" rx="17" fill="#ffffff" fill-opacity=".04" stroke="#ffffff" stroke-opacity=".14"/>'
+                 f'<text x="{x+w/2:.0f}" y="980" text-anchor="middle" font-size="13.5" fill="#DCD3E6">{c}</text></g>')
+        x += w + 10
+    css += (f'.chip0 rect{{animation:chip0hl {D}s linear infinite}}@keyframes chip0hl{{0%,{1.9/D*100:.2f}%{{stroke:#ffffff;stroke-opacity:.14}}'
+            f'{2.1/D*100:.2f}%,{2.9/D*100:.2f}%{{stroke:#3D7BFF;stroke-opacity:1}}{3.2/D*100:.2f}%,100%{{stroke:#ffffff;stroke-opacity:.14}}}}')
+    # input bar with a glowing rim
+    ix, iy, iw, ih = 300, 1010, 680, 58
+    body += (f'<rect x="{ix+40}" y="{iy+ih-6}" width="{iw-80}" height="22" rx="11" fill="url(#rimg)" opacity=".55" filter="url(#blur18)"/>'
+             f'<rect x="{ix}" y="{iy}" width="{iw}" height="{ih}" rx="29" fill="#120a10" stroke="url(#rimg)" stroke-width="1.6"/>'
+             f'<circle cx="{ix+30}" cy="{iy+27}" r="7" stroke="#8a8197" stroke-width="2" fill="none"/><path d="M{ix+35} {iy+32} l5 5" stroke="#8a8197" stroke-width="2" stroke-linecap="round"/>'
+             f'<text class="ph" x="{ix+52}" y="{iy+35}" font-size="15.5" fill="#8a8197">e.g. what’s burning today?</text>'
+             f'<rect x="{ix+iw-112}" y="{iy+18}" width="46" height="22" rx="6" fill="none" stroke="#ffffff" stroke-opacity=".2"/>'
+             f'<text x="{ix+iw-89}" y="{iy+33}" text-anchor="middle" font-size="11" font-weight="600" fill="#8a8197" class="mono">Ctrl K</text>'
+             f'<circle cx="{ix+iw-32}" cy="{iy+29}" r="19" fill="#ffffff" fill-opacity=".08"/>'
+             f'<path d="M{ix+iw-32} {iy+37} V{iy+21} M{ix+iw-38} {iy+27} L{ix+iw-32} {iy+21} L{ix+iw-26} {iy+27}" stroke="#CFC7DA" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    body += f'<text x="640" y="{H-14}" text-anchor="middle" font-size="12" fill="#6f6680">Demo data · answers are computed by the CRM itself, client data never reaches an AI model · concept by Ihor Butenko</text>'
+    return svg(W, H, body, css)
+
+
+# ---------------------------------------------------------------- ask your firm: the six layers
+def ask_layers():
+    W, H = 1280, 450
+    layers = [('Identity', ['Password, TOTP two-factor,', 'brute-force lock and a bot check']),
+              ('Role', ['Eight roles. The server, not the screen,', 'decides every read and write']),
+              ('Scope', ['You see your cases and your team’s.', 'Cases never mix']),
+              ('Document wall', ['Passport, PESEL, records and scans', 'only for roles cleared to see them']),
+              ('Answer filter', ['ID numbers are cut from answers,', 'briefings, alerts and file names']),
+              ('AI air gap', ['Answers are computed by the CRM’s', 'own code, never by an AI model'])]
+    css = ''
+    body = frame(W, H)
+    body += ('<text x="64" y="64" font-size="14" font-weight="600" letter-spacing="4" fill="#FFB3A3">SIX LAYERS BETWEEN A QUESTION AND THE DATA</text>'
+             '<text x="64" y="96" font-size="16" fill="#CFC7DA">Every answer is built only from what the person asking is cleared to see.</text>')
+    cw, ch = 372, 112
+    for i, (t, d) in enumerate(layers):
+        x = 64 + (i % 3) * (cw + 18); y = 122 + (i // 3) * (ch + 16)
+        last = i == 5
+        col = '#3D7BFF' if last else ['#FF9E8A', '#FFB3A3', '#F3B6C8', '#C9B8FF', '#A9A6FF'][i]
+        css += f'.ly{i}{{animation:fadeUp .6s ease-out {0.15*i:.2f}s both}}'
+        body += (f'<g class="ly{i}"><rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="16" fill="{col}" fill-opacity="{.13 if last else .06}" stroke="{col}" stroke-opacity="{.7 if last else .32}"/>'
+                 f'<rect x="{x+18}" y="{y+18}" width="34" height="34" rx="10" fill="{col}" fill-opacity=".18"/>'
+                 f'<text x="{x+35}" y="{y+41}" text-anchor="middle" font-size="16" font-weight="800" fill="{col}">{i+1}</text>'
+                 f'<text x="{x+66}" y="{y+40}" font-size="17" font-weight="800" fill="#F7F1F9">{t}</text>'
+                 f'<text x="{x+18}" y="{y+76}" font-size="14" fill="#CFC7DA">{d[0]}</text><text x="{x+18}" y="{y+96}" font-size="14" fill="#CFC7DA">{d[1]}</text></g>')
+    y = 122 + 2 * (ch + 16) + 14
+    steps = [('Question', '#FF9E8A'), ('Your clearance', '#F3B6C8'), ('Firm server', '#A9A6FF'), ('Filtered answer', '#8FB0FF')]
+    x = 64
+    for i, (t, col) in enumerate(steps):
+        w = 28 + tw(t, 14)
+        body += (f'<rect x="{x}" y="{y}" width="{w:.0f}" height="32" rx="16" fill="{col}" fill-opacity=".12" stroke="{col}" stroke-opacity=".5"/>'
+                 f'<text x="{x+w/2:.0f}" y="{y+21}" text-anchor="middle" font-size="14" font-weight="600" fill="#EFE8F4">{t}</text>')
+        x += w
+        if i < 3:
+            body += f'<path d="M{x+8} {y+16} H{x+22} M{x+17} {y+11} L{x+22} {y+16} L{x+17} {y+21}" stroke="#8a8197" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+            x += 30
+    x += 40
+    body += (f'<rect x="{x}" y="{y}" width="176" height="32" rx="16" fill="none" stroke="#8a8197" stroke-opacity=".7" stroke-dasharray="4 4"/>'
+             f'<text x="{x+88}" y="{y+21}" text-anchor="middle" font-size="14" font-weight="600" fill="#8a8197">External AI model</text>'
+             f'<path d="M{x+190} {y+9} l14 14 M{x+204} {y+9} l-14 14" stroke="#FF7A6E" stroke-width="2.2" stroke-linecap="round"/>'
+             f'<text x="{x+216}" y="{y+21}" font-size="14" fill="#CFC7DA">never receives client data</text>')
+    return svg(W, H, body, css)
+
+if __name__ == '__main__':
+    with open(os.path.join(OUT, 'ask.svg'), 'w') as f:
+        f.write(ask_mockup())
+    with open(os.path.join(OUT, 'ask-layers.svg'), 'w') as f:
+        f.write(ask_layers())
+    print('ask mockup + layers written')
