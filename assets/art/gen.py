@@ -260,14 +260,16 @@ def project(name, tag, desc_lines, chips, accent, icon):
               f'<text x="{x+w/2:.0f}" y="256" text-anchor="middle" font-size="13" font-weight="600" fill="#EFE8F4">{ch}</text>')
         x += w + 8
     body = (f'<clipPath id="cp"><rect width="{W}" height="{H}" rx="24"/></clipPath>' + frame(W, H, 24) +
-            f'<g clip-path="url(#cp)"><circle cx="{W-70}" cy="70" r="120" fill="{accent}" opacity=".10"/>'
+            f'<g clip-path="url(#cp)"><circle cx="{W-88}" cy="82" r="130" fill="{accent}" opacity=".08"/>'
             f'<rect width="300" height="{H}" fill="url(#shineg)" style="animation:shine 7s ease-in-out 1s infinite"/></g>'
-            f'<g transform="translate({W-104} 34)" stroke="{accent}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">{icon}</g>'
+            f'<rect x="{W-152}" y="26" width="120" height="120" rx="28" fill="{accent}" opacity=".18" style="filter:blur(0)"/>'
+            f'<image href="data:image/webp;base64,{b64(os.path.join(ICONDIR, icon + ".webp"))}" x="{W-148}" y="22" width="120" height="120" style="animation:drift 6s ease-in-out infinite"/>'
             f'<text x="36" y="58" font-size="13" font-weight="600" letter-spacing="3.5" fill="{accent}">{tag}</text>'
             f'<text x="36" y="102" font-size="30" font-weight="800" fill="#F7F1F9">{name}</text>'
             + d + c)
     return svg(W, H, body)
 
+ICONDIR = '/home/claude/evilm0on/assets/icons'
 ICONS = {
     'scale': '<path d="M34 8v52M14 60h40M8 22h52M18 22l-10 20a10 10 0 0 0 20 0zM50 22l-10 20a10 10 0 0 0 20 0z"/>',
     'users': '<circle cx="24" cy="20" r="10"/><path d="M6 58c0-12 8-20 18-20s18 8 18 20"/><circle cx="48" cy="24" r="8"/><path d="M46 38c8 0 16 6 16 18"/>',
@@ -302,25 +304,67 @@ if __name__ == '__main__':
     projects = {
         'p-legal.svg': project('Legalization CRM', 'FLAGSHIP · NINE TAILS',
             ['Runs an immigration law firm end to end: from the', 'first messenger lead to the residence card. Cases,',
-             'deadlines, filings, payments, client portal, GDPR.'], ['TypeScript', 'React', 'PostgreSQL', 'WebSocket'], '#FF9E8A', ICONS['scale']),
+             'deadlines, filings, payments, client portal, GDPR.'], ['TypeScript', 'React', 'PostgreSQL', 'WebSocket'], '#FF9E8A', 'legal'),
         'p-moonspace.svg': project('MOONSPACE', 'RECRUITMENT CRM',
             ['Realtime multi-user CRM for a recruitment agency:', 'offline queue, server-side permissions, 2FA, and', 'Telegram / WhatsApp / SMS / email in one inbox.'],
-            ['Node.js', 'React', 'IndexedDB', 'TOTP'], '#C9B8FF', ICONS['users']),
+            ['Node.js', 'React', 'IndexedDB', 'TOTP'], '#C9B8FF', 'moonspace'),
         'p-intake.svg': project('Intake &amp; Case Registry', 'NGO · UKRAINE',
             ['Request intake, case database and statistics for a', 'Ukrainian public organisation. Two-way sync with', 'Google Sheets, shared PostgreSQL on Railway.'],
-            ['Apps Script', 'Sheets', 'PostgreSQL', 'Netlify'], '#F3B6C8', ICONS['form']),
+            ['Apps Script', 'Sheets', 'PostgreSQL', 'Netlify'], '#F3B6C8', 'intake'),
         'p-jobs.svg': project('Multilingual Job Board', 'HR · POLAND',
             ['70+ live vacancies in five languages, search-first', 'layout, salary calculator and one-tap WhatsApp /', 'Telegram contact for candidates.'],
-            ['HTML', 'CSS', 'JavaScript', '5 languages'], '#8FB0FF', ICONS['globe']),
+            ['HTML', 'CSS', 'JavaScript', '5 languages'], '#8FB0FF', 'jobs'),
         'p-sacred.svg': project('sacred1rust', 'AFTER HOURS · RUST',
             ['Studying how a classic action-RPG, Sacred Gold,', 'can live again on modern hardware: a Rust + Bevy', 'engine workspace based on OpenSacred.'],
-            ['Rust', 'Bevy', 'Reverse engineering'], '#3D7BFF', ICONS['sword']),
-        'p-stream.svg': project('Stream Overlays', 'CREATOR TOOLS',
-            ['Custom OBS overlays for live streams on Tango:', 'animated alerts for gifts and new viewers in the', 'NINE TAILS visual language.'],
-            ['OBS', 'JavaScript', 'CSS animation'], '#FFB3A3', ICONS['cast']),
+            ['Rust', 'Bevy', 'Reverse engineering'], '#3D7BFF', 'sacred'),
+        'p-stream.svg': project('Stream Overlay Packs', 'CREATOR TOOLS',
+            ['Full overlay kits for Twitch, YouTube, Kick, TikTok', 'and more: alerts, goal bars, chat boxes, webcam', 'frames, tickers and Starting / BRB / Ending scenes.'],
+            ['OBS', 'Streamlabs', 'Twitch', 'YouTube', 'Kick', 'TikTok Live'], '#FFB3A3', 'stream'),
     }
     files.update(projects)
     for n, s in files.items():
         with open(os.path.join(OUT, n), 'w') as f:
             f.write(s)
         print(n, len(s) // 1024, 'KB')
+
+# ---------------------------------------------------------------- game preview
+def game_preview():
+    W, H = 1280, 380
+    fox = b64('/home/claude/evilm0on/play/fox.webp')
+    xs, py = [190, 480, 770, 1060], 238
+    D = 11  # seconds per loop
+    def plat(x, i):
+        w = 170
+        rim = 'url(#tail)'
+        return (f'<path d="M{x-w/2} {py} L{x+w/2} {py} L{x+w*.28} {py+30} L{x+w*.08} {py+60} L{x-w*.1} {py+46} L{x-w*.3} {py+26} Z" fill="#07050a"/>'
+                f'<ellipse cx="{x}" cy="{py}" rx="{w/2}" ry="14" fill="#0d0910" stroke="{rim}" stroke-width="2.2"/>'
+                + (f'<text x="{x}" y="{py+44}" text-anchor="middle" font-size="13" font-weight="600" fill="#FFB3A3">{"FINISH" if i==3 else i}</text>' if i else ''))
+    path = f'M{xs[0]} {py} ' + ' '.join(f'Q{(xs[i]+xs[i+1])/2} {py-190} {xs[i+1]} {py}' for i in range(3))
+    kt = '0;.16;.24;.42;.50;.68;.76;.96;1'
+    kp = '0;0;.3333;.3333;.6667;.6667;1;1;1'
+    caps = [('Jump in 3 seconds', 0, 16), ('3.04 s  ·  PERFECT  ·  next: 5 seconds', 24, 42),
+            ('4.91 s  ·  GREAT  ·  next: 2 seconds', 50, 68), ('Clean run  ·  3 of 3', 76, 96)]
+    css = ''
+    capsvg = ''
+    for i, (t, a, b) in enumerate(caps):
+        css += (f'@keyframes c{i}{{0%,{max(0,a-.1)}%{{opacity:0}}{a+2}%,{b-1}%{{opacity:1}}{b+1}%,100%{{opacity:0}}}}'
+                f'.c{i}{{opacity:0;animation:c{i} {D}s linear infinite}}')
+        capsvg += f'<text class="c{i}" x="{W/2}" y="104" text-anchor="middle" font-size="34" font-weight="800" fill="url(#nameg)">{t}</text>'
+    css += f'@keyframes ff{{0%{{opacity:0}}2%,95%{{opacity:1}}99%,100%{{opacity:0}}}}.fx{{animation:ff {D}s linear infinite}}'
+    css += '@keyframes pulse{0%,100%{opacity:.85}50%{opacity:1}}.play{animation:pulse 2.4s ease-in-out infinite}'
+    body = (frame(W, H) + stars(W, H, 60, 21) +
+            f'<circle cx="1196" cy="62" r="60" fill="#FFD9CF" opacity=".05"/><circle cx="1196" cy="62" r="24" fill="#F6E7D8" opacity=".9"/>'
+            + ''.join(plat(x, i) for i, x in enumerate(xs)) + capsvg +
+            '<text x="64" y="46" font-size="13" font-weight="600" letter-spacing="4" fill="#FFB3A3">FOX JUMP · A TINY TIMING GAME</text>'
+            f'<g class="fx"><g><animateMotion dur="{D}s" repeatCount="indefinite" path="{path}" keyPoints="{kp}" keyTimes="{kt}" calcMode="linear"/>'
+            f'<image href="data:image/webp;base64,{fox}" x="-68" y="-104" width="136" height="107"/></g></g>'
+            '<g class="play"><rect x="986" y="318" width="250" height="44" rx="22" fill="#FF9E8A"/>'
+            '<path d="M1012 330 L1012 350 L1029 340 Z" fill="#140B10"/>'
+            '<text x="1124" y="347" text-anchor="middle" font-size="17" font-weight="800" fill="#140B10">PLAY FOX JUMP</text></g>'
+            '<text x="64" y="349" font-size="15" fill="#CFC7DA">Hear a number from 1 to 5, count it in your head, press twice. Land 3 platforms in a row.</text>')
+    return svg(W, H, body, css)
+
+if __name__ == '__main__':
+    with open(os.path.join(OUT, 'game.svg'), 'w') as f:
+        f.write(game_preview())
+    print('game.svg written')

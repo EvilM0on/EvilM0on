@@ -36,11 +36,11 @@ I build software for businesses where paperwork, deadlines and people meet: law 
   </tr>
   <tr>
     <td width="50%"><a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/p-sacred.svg" alt="sacred1rust" width="100%"></a></td>
-    <td width="50%"><img src="./assets/p-stream.svg" alt="Stream overlays" width="100%"></td>
+    <td width="50%"><img src="./assets/p-stream.svg" alt="Stream overlay packs for Twitch, YouTube, Kick and TikTok Live" width="100%"></td>
   </tr>
   <tr>
     <td>🦀 <a href="https://github.com/EvilM0on/sacred1rust">EvilM0on/sacred1rust</a></td>
-    <td>🎥 OBS overlays for Tango streams</td>
+    <td>🎥 Overlay kits for every streaming platform</td>
   </tr>
 </table>
 
@@ -69,13 +69,13 @@ I build software for businesses where paperwork, deadlines and people meet: law 
 
 <img src="./assets/journey.svg" alt="LLM in AI, Digital and Cyber Law at Edge Hill University; Master of Law at Yaroslav Mudryi National Law University; founder of NINE TAILS" width="100%">
 
-## 🐍 Activity
+## 🎮 Fox Jump
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/EvilM0on/EvilM0on/output/snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/EvilM0on/EvilM0on/output/snake-light.svg">
-  <img alt="Contribution snake" src="https://raw.githubusercontent.com/EvilM0on/EvilM0on/output/snake-dark.svg" width="100%">
-</picture>
+<a href="https://evilm0on.github.io/EvilM0on/play/">
+  <img src="./assets/game.svg" alt="Fox Jump: hear a number from 1 to 5, count it in your head, press twice and land the fox on three floating platforms in a row. Click to play." width="100%">
+</a>
+
+<p align="center"><a href="https://evilm0on.github.io/EvilM0on/play/"><b>▶ Play in your browser</b></a> · keyboard <kbd>Space</kbd> or tap on mobile · no install</p>
 
 <br>
 

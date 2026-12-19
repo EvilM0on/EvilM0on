@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fox Jump · NINE TAILS</title>
+<meta name="description" content="Count the seconds in your head, then jump. Three perfect landings in a row win. A tiny game by NINE TAILS.">
+<meta property="og:title" content="Fox Jump · NINE TAILS">
+<meta property="og:description" content="Count 1 to 5 seconds in your head and land the fox on three floating platforms in a row.">
+<meta name="theme-color" content="#140B10">
+<link rel="icon" href="fox.webp">
+<style>
+  @font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(onest-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:Onest;font-weight:600;font-display:swap;src:url(onest-latin-600-normal.woff2) format("woff2")}
+  @font-face{font-family:Onest;font-weight:800;font-display:swap;src:url(onest-latin-800-normal.woff2) format("woff2")}
+  :root{
+    --bordo:#6A2817; --night:#140B10; --navy:#0D2156; --blue:#3D7BFF;
+    --salmon:#FF9E8A; --peach:#FFB3A3; --lav:#A9A6FF; --ink:#F4EEF7; --mute:#A79FB3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--night);color:var(--ink);font-family:Onest,"Segoe UI",system-ui,sans-serif;overflow:hidden;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;cursor:pointer}
+  .hud{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;pointer-events:none}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.32em;font-size:12px;color:var(--peach)}
+  .brand i{display:block;width:26px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--salmon),var(--lav))}
+  .right{display:flex;align-items:center;gap:14px;pointer-events:auto}
+  .dots{display:flex;gap:8px}
+  .dots b{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.25);transition:.3s}
+  .dots b.on{border-color:transparent;background:linear-gradient(135deg,var(--salmon),var(--lav));box-shadow:0 0 12px rgba(255,158,138,.7)}
+  .btn{pointer-events:auto;border:1px solid rgba(255,255,255,.18);background:rgba(20,11,16,.6);color:var(--ink);border-radius:999px;
+    padding:8px 14px;font:600 13px Onest,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+  .btn:hover{border-color:rgba(255,158,138,.6)}
+  .center{position:fixed;left:50%;top:15%;transform:translateX(-50%);text-align:center;pointer-events:none;width:min(92vw,760px)}
+  .eyebrow{font-weight:600;letter-spacing:.3em;font-size:12px;color:var(--peach);text-transform:uppercase;min-height:16px}
+  .big{font-weight:800;font-size:clamp(34px,6.4vw,68px);line-height:1.05;margin-top:10px;
+    background:linear-gradient(90deg,#fff,#FFE1D9 60%,var(--peach));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin-top:12px;font-size:clamp(15px,2vw,19px);color:#D9D3FF;min-height:24px}
+  .result{margin-top:18px;display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;opacity:0;transform:translateY(8px);transition:.35s}
+  .result.show{opacity:1;transform:none}
+  .chip{border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px;background:rgba(20,11,16,.65);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+  .chip.good{border-color:rgba(255,158,138,.7);color:#FFE1D9}
+  .chip.bad{border-color:rgba(61,123,255,.7);color:#CFDCFF}
+  .grade{font-weight:800;letter-spacing:.12em}
+  .foot{position:fixed;left:0;right:0;bottom:0;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;color:var(--mute);pointer-events:none}
+  .foot a{color:var(--peach);text-decoration:none;pointer-events:auto}
+  kbd{font:600 12px Onest,system-ui;border:1px solid rgba(255,255,255,.25);border-bottom-width:2px;border-radius:6px;padding:2px 7px;color:var(--ink)}
+  @media (max-width:600px){.center{top:11%}.brand span{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Fox Jump game. Press space or tap."></canvas>
+
+<div class="hud">
+  <div class="brand"><i></i><span>NINE TAILS · FOX JUMP</span></div>
+  <div class="right">
+    <div class="dots" aria-label="Progress"><b></b><b></b><b></b></div>
+    <button class="btn" id="mute" aria-label="Toggle sound">🔊</button>
+  </div>
+</div>
+
+<div class="center" aria-live="polite">
+  <div class="eyebrow" id="eyebrow">Count in your head</div>
+  <div class="big" id="big">Fox Jump</div>
+  <div class="sub" id="sub">Press <kbd>Space</kbd> or tap to begin</div>
+  <div class="result" id="result"></div>
+</div>
+
+<div class="foot">
+  <span id="best">Best clean run: —</span>
+  <a href="https://github.com/EvilM0on">by Ihor Butenko · NINE TAILS ↗</a>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  // ---------- settings
+  const PLATFORMS = 3;          // landings needed to win
+  const TOL = 0.25;             // seconds of error that still land the jump
+  const GRADES = [[0.05, 'PERFECT'], [0.12, 'GREAT'], [TOL, 'GOOD']];
+  const WORDS = ['', 'one', 'two', 'three', 'four', 'five'];
+
+  // ---------- dom
+  const cv = document.getElementById('c'), cx = cv.getContext('2d');
+  const $ = id => document.getElementById(id);
+  const ui = { eyebrow: $('eyebrow'), big: $('big'), sub: $('sub'), result: $('result'), best: $('best'), mute: $('mute'),
+               dots: [...document.querySelectorAll('.dots b')] };
+
+  let W = 0, H = 0, DPR = 1;
+  function resize() {
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    layout();
+  }
+
+  // ---------- storage (best run), safe if unavailable
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem('nt-foxjump') || 'null'); } catch { return null; } },
+    set(v) { try { localStorage.setItem('nt-foxjump', JSON.stringify(v)); } catch {} }
+  };
+  function showBest() {
+    const b = store.get();
+    ui.best.textContent = b ? `Best clean run: ±${b.avg.toFixed(3)} s average` : 'Best clean run: —';
+  }
+
+  // ---------- audio
+  let muted = false, actx = null;
+  function ac() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch {} } return actx; }
+  function tone(f, d = .12, type = 'sine', g = .07, slide = 0) {
+    if (muted) return; const a = ac(); if (!a) return;
+    const o = a.createOscillator(), v = a.createGain(), t = a.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, f * slide), t + d);
+    v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(v).connect(a.destination); o.start(t); o.stop(t + d + .02);
+  }
+  const sfx = {
+    tick: () => tone(660, .07, 'triangle', .05),
+    jump: () => tone(320, .32, 'sine', .08, 2.4),
+    land: () => { tone(784, .14, 'triangle', .06); setTimeout(() => tone(1175, .2, 'triangle', .05), 90); },
+    fail: () => tone(260, .55, 'sawtooth', .04, .3),
+    win:  () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, .25, 'triangle', .06), i * 120)),
+  };
+  function say(text) {
+    if (muted || !('speechSynthesis' in window)) return;
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 1; u.pitch = 1.05; speechSynthesis.speak(u); } catch {}
+  }
+  ui.mute.addEventListener('click', e => { e.stopPropagation(); muted = !muted; ui.mute.textContent = muted ? '🔇' : '🔊'; if (muted && 'speechSynthesis' in window) speechSynthesis.cancel(); });
+
+  // ---------- fox sprite
+  const fox = new Image(); fox.src = 'fox.webp';
+
+  // ---------- world
+  let plats = [];      // {x, y, w, seed}
+  let cam = 0, camT = 0;
+  function makePlats() {
+    plats = [];
+    let x = 0;
+    for (let i = 0; i <= PLATFORMS; i++) {
+      plats.push({ x, y: 0, w: 150 + Math.random() * 30, seed: Math.random() * 1000, dy: (Math.random() - .5) });
+      x += 300 + Math.random() * 60;
+    }
+  }
+  let GAP = 330, BASE = 0, SCALE = 1;
+  function layout() {
+    SCALE = Math.max(.62, Math.min(1.15, Math.min(W / 1100, H / 720)));
+    BASE = H * .7;
+  }
+  const platY = (p, t) => BASE + p.dy * 70 * SCALE + Math.sin(t * .9 + p.seed) * 6 * SCALE;
+  const platX = p => p.x * SCALE;
+
+  // ---------- stars & particles
+  const stars = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random() * .8, r: Math.random() * 1.4 + .3, p: Math.random() * 6, z: Math.random() * .6 + .2 }));
+  let parts = [];
+  function burst(x, y, n, col) {
+    for (let i = 0; i < n; i++) parts.push({ x, y, vx: (Math.random() - .5) * 260, vy: -Math.random() * 240 - 40, life: 1, col: col || (Math.random() < .5 ? '#FF9E8A' : '#A9A6FF'), r: Math.random() * 3 + 1.5 });
+  }
+
+  // ---------- game state
+  // phases: title, announce, ready, counting, jumping, falling, result, win
+  let phase = 'title', idx = 0, target = 3, tStart = 0, elapsed = 0, devs = [];
+  let fx = 0, fy = 0, jump = null, fall = null, landT = 0, phaseT = 0;
+
+  function setText(eyebrow, big, sub) { ui.eyebrow.textContent = eyebrow; ui.big.textContent = big; ui.sub.innerHTML = sub; }
+  function setDots() { ui.dots.forEach((d, i) => d.classList.toggle('on', i < idx)); }
+  function hideResult() { ui.result.classList.remove('show'); }
+  function showResult(html) { ui.result.innerHTML = html; requestAnimationFrame(() => ui.result.classList.add('show')); }
+
+  function newRun() {
+    makePlats(); idx = 0; devs = []; fall = null; jump = null; parts = []; setDots(); hideResult();
+    camT = 0; cam = 0; announce();
+  }
+  function announce() {
+    target = 1 + Math.floor(Math.random() * 5);
+    phase = 'announce'; phaseT = performance.now();
+    setText(`Platform ${idx + 1} of ${PLATFORMS}`, `Jump in ${target} second${target > 1 ? 's' : ''}`,
+            'Press <kbd>Space</kbd> to start counting · press again to jump');
+    say(`Jump in ${WORDS[target]} second${target > 1 ? 's' : ''}`);
+    setTimeout(() => { if (phase === 'announce') phase = 'ready'; }, 350);
+  }
+
+  function press() {
+    ac();
+    const now = performance.now();
+    if (phase === 'title' || phase === 'win') { newRun(); return; }
+    if (phase === 'result' && fall) { newRun(); return; }
+    if (phase === 'ready' || phase === 'announce') {
+      phase = 'counting'; tStart = now; sfx.tick(); hideResult();
+      setText(`Platform ${idx + 1} of ${PLATFORMS}`, `${target}…`, 'Counting has started. Press again when the time is up.');
+      return;
+    }
+    if (phase === 'counting') {
+      elapsed = (now - tStart) / 1000;
+      const dev = elapsed - target, ok = Math.abs(dev) <= TOL;
+      launch(ok, dev);
+    }
+  }
+
+  function grade(dev) { const a = Math.abs(dev); for (const [t, g] of GRADES) if (a <= t) return g; return dev < 0 ? 'TOO EARLY' : 'TOO LATE'; }
+
+  function launch(ok, dev) {
+    phase = 'jumping'; sfx.jump();
+    const from = plats[idx], to = plats[idx + 1];
+    const x0 = platX(from), x1 = platX(to);
+    // where the fox ends up: exact on success, short or long on failure
+    const miss = Math.sign(dev) * Math.min(1, .45 + Math.abs(dev) * .35);
+    const xe = ok ? x1 : x1 + miss * (to.w * SCALE * .5 + 120 * SCALE);
+    jump = { x0, xe, ok, dev, t0: performance.now(), dur: 820, peak: 170 * SCALE, toIdx: idx + 1 };
+    setText(`Platform ${idx + 1} of ${PLATFORMS}`, '', '');
+  }
+
+  function finishJump(t) {
+    const j = jump; jump = null;
+    const g = grade(j.dev);
+    const sign = j.dev >= 0 ? '+' : '−';
+    const chips = `<span class="chip">You pressed at <b>${elapsed.toFixed(2)} s</b></span>` +
+                  `<span class="chip">Target <b>${target} s</b></span>` +
+                  `<span class="chip ${j.ok ? 'good' : 'bad'}"><span class="grade">${g}</span> · ${sign}${Math.abs(j.dev).toFixed(2)} s</span>`;
+    if (j.ok) {
+      idx = j.toIdx; devs.push(Math.abs(j.dev)); setDots(); sfx.land(); landT = t;
+      burst(fx, fy, 26);
+      camT = platX(plats[idx]);
+      showResult(chips);
+      if (idx >= PLATFORMS) return win();
+      phase = 'result';
+      setText(`Landed · ${idx} of ${PLATFORMS}`, g === 'PERFECT' ? 'Perfect timing!' : 'Nice landing!', 'Next platform coming up…');
+      setTimeout(() => { if (phase === 'result' && !fall) announce(); }, 1700);
+    } else {
+      phase = 'falling'; sfx.fail();
+      fall = { x: fx, y: fy, vy: 120, t0: t, rot: 0 };
+      showResult(chips);
+      setText('Missed', j.dev < 0 ? 'Jumped too early' : 'Jumped too late',
+              `You were off by ${Math.abs(j.dev).toFixed(2)} s. Allowed: ±${TOL.toFixed(2)} s · press <kbd>Space</kbd> to try again`);
+    }
+  }
+
+  function win() {
+    phase = 'win'; sfx.win(); say('Clean run!');
+    const avg = devs.reduce((a, b) => a + b, 0) / devs.length;
+    const best = store.get();
+    const record = !best || avg < best.avg;
+    if (record) store.set({ avg, at: Date.now() });
+    showBest();
+    setText('Clean run · 3 of 3', record ? 'New record!' : 'You made it!',
+            `Average error ±${avg.toFixed(3)} s · press <kbd>Space</kbd> to play again`);
+    for (let i = 0; i < 4; i++) setTimeout(() => burst(fx + (Math.random() - .5) * 120, fy - 60, 30), i * 180);
+  }
+
+  // ---------- input
+  addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); if (!e.repeat) press(); } });
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); press(); });
+
+  // ---------- drawing
+  function sky(t) {
+    const g = cx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#2a0f0b'); g.addColorStop(.45, '#140B10'); g.addColorStop(1, '#0D2156');
+    cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    // moon
+    const mx = W * .9 - cam * .03, my = H * .17, mr = Math.min(W, H) * .075;
+    const mg = cx.createRadialGradient(mx, my, mr * .2, mx, my, mr * 3.2);
+    mg.addColorStop(0, 'rgba(255,217,207,.35)'); mg.addColorStop(.4, 'rgba(255,158,138,.08)'); mg.addColorStop(1, 'rgba(255,158,138,0)');
+    cx.fillStyle = mg; cx.fillRect(0, 0, W, H);
+    cx.fillStyle = '#F6E7D8'; cx.beginPath(); cx.arc(mx, my, mr, 0, 7); cx.fill();
+    cx.fillStyle = 'rgba(200,170,150,.35)';
+    [[-.3, -.2, .22], [.25, .1, .16], [-.05, .35, .12], [.35, -.35, .09]].forEach(([a, b, r]) => { cx.beginPath(); cx.arc(mx + a * mr, my + b * mr, r * mr, 0, 7); cx.fill(); });
+    // stars
+    for (const s of stars) {
+      const x = ((s.x * W - cam * s.z * .15) % W + W) % W;
+      cx.globalAlpha = .25 + .65 * (.5 + .5 * Math.sin(t * .0012 + s.p));
+      cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(x, s.y * H, s.r, 0, 7); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    // aurora tails
+    for (let i = 0; i < 9; i++) {
+      const y0 = H * (.18 + i * .035);
+      const gr = cx.createLinearGradient(0, 0, W, 0);
+      gr.addColorStop(0, 'rgba(255,158,138,0)'); gr.addColorStop(.5, `rgba(${i % 2 ? '169,166,255' : '255,158,138'},.07)`); gr.addColorStop(1, 'rgba(169,166,255,0)');
+      cx.strokeStyle = gr; cx.lineWidth = 18; cx.beginPath();
+      for (let x = -20; x <= W + 20; x += 20) {
+        const y = y0 + Math.sin(x * .004 + t * .0004 + i) * 26 + Math.sin(x * .011 + i * 2) * 8;
+        x < 0 ? cx.moveTo(x, y) : cx.lineTo(x, y);
+      }
+      cx.stroke();
+    }
+    // far skyline
+    cx.fillStyle = 'rgba(8,6,14,.85)';
+    const off = -(cam * .25) % 90;
+    cx.beginPath(); cx.moveTo(0, H);
+    for (let x = off - 90, k = 0; x < W + 90; x += 30, k++) {
+      const h = 30 + ((k * 37) % 70) + (k % 11 === 0 ? 90 : 0);
+      cx.lineTo(x, H - h); cx.lineTo(x + 30, H - h);
+    }
+    cx.lineTo(W, H); cx.fill();
+    for (let x = off, k = 0; x < W; x += 30, k++) if (k % 3 === 0) { cx.fillStyle = k % 2 ? 'rgba(61,123,255,.7)' : 'rgba(255,179,163,.55)'; cx.fillRect(x + 10, H - 18 - (k * 13 % 40), 2, 2); }
+  }
+
+  function platform(p, i, t) {
+    const x = platX(p) - cam + W * .32, y = platY(p, t * .001), w = p.w * SCALE, h = 26 * SCALE;
+    const reached = i <= idx;
+    // underside rock
+    cx.fillStyle = '#07050a';
+    cx.beginPath(); cx.moveTo(x - w / 2, y);
+    const n = 7;
+    for (let k = 0; k <= n; k++) {
+      const u = k / n, depth = (1 - Math.abs(u - .5) * 2) ** .8 * (70 + (Math.sin(p.seed + k * 3) + 1) * 18) * SCALE;
+      cx.lineTo(x - w / 2 + u * w, y + h * .5 + depth);
+    }
+    cx.lineTo(x + w / 2, y); cx.closePath(); cx.fill();
+    // glow under
+    const gl = cx.createRadialGradient(x, y + h, 4, x, y + h, w * .8);
+    gl.addColorStop(0, reached ? 'rgba(255,158,138,.28)' : 'rgba(61,123,255,.22)'); gl.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = gl; cx.fillRect(x - w, y - w * .4, w * 2, w * 1.4);
+    // top slab
+    cx.fillStyle = '#0d0910';
+    cx.beginPath(); cx.ellipse(x, y, w / 2, h / 2, 0, 0, 7); cx.fill();
+    const rim = cx.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
+    rim.addColorStop(0, '#FF9E8A'); rim.addColorStop(1, '#A9A6FF');
+    cx.strokeStyle = rim; cx.lineWidth = 2.2; cx.globalAlpha = reached ? .95 : .55;
+    cx.beginPath(); cx.ellipse(x, y, w / 2, h / 2, 0, 0, 7); cx.stroke(); cx.globalAlpha = 1;
+    // number
+    if (i > 0) { cx.fillStyle = reached ? '#FFB3A3' : 'rgba(244,238,247,.55)'; cx.font = `600 ${13 * SCALE}px Onest, system-ui`; cx.textAlign = 'center'; cx.fillText(i === PLATFORMS ? 'FINISH' : `${i}`, x, y + h * .5 + 34 * SCALE); }
+    return { x, y };
+  }
+
+  function drawFox(x, y, t, squash, rot) {
+    if (!fox.complete || !fox.naturalWidth) return;
+    const fw = 150 * SCALE, fh = fw * fox.naturalHeight / fox.naturalWidth;
+    const breath = phase === 'counting' ? Math.sin(t * .0067) * .015 : Math.sin(t * .003) * .01;
+    cx.save(); cx.translate(x, y); cx.rotate(rot || 0);
+    cx.scale(1 + (squash || 0) * -.5, 1 + (squash || 0) + breath);
+    // shadow
+    cx.restore();
+    cx.save(); cx.translate(x, y);
+    cx.fillStyle = 'rgba(0,0,0,.35)'; cx.beginPath(); cx.ellipse(0, 2, fw * .32, 6 * SCALE, 0, 0, 7); cx.fill();
+    cx.rotate(rot || 0); cx.scale(1 + (squash || 0) * -.5, 1 + (squash || 0) + breath);
+    cx.shadowColor = 'rgba(255,158,138,.45)'; cx.shadowBlur = 24;
+    cx.drawImage(fox, -fw * .52, -fh + 4 * SCALE, fw, fh);
+    cx.restore();
+  }
+
+  let last = performance.now();
+  function frame(t) {
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    cam += (camT - cam) * Math.min(1, dt * 3.2);
+    sky(t);
+    const pos = plats.map((p, i) => platform(p, i, t));
+
+    // fox position
+    let squash = 0, rot = 0;
+    if (jump) {
+      const u = Math.min(1, (t - jump.t0) / jump.dur);
+      const xw = jump.x0 + (jump.xe - jump.x0) * u;
+      const toP = plats[jump.toIdx];
+      const yFrom = platY(plats[jump.toIdx - 1], t * .001), yTo = platY(toP, t * .001);
+      const yLine = yFrom + (yTo - yFrom) * u;
+      fx = xw - cam + W * .32; fy = yLine - Math.sin(Math.PI * u) * jump.peak;
+      squash = u < .15 ? -.08 : (u > .85 ? .05 : .04); rot = (u - .5) * .25;
+      if (Math.random() < .5) parts.push({ x: fx - 40 * SCALE, y: fy - 40 * SCALE, vx: -60, vy: 10, life: .7, col: Math.random() < .5 ? '#FF9E8A' : '#A9A6FF', r: 2.5 });
+      if (u >= 1) finishJump(t);
+    } else if (fall) {
+      const s = (t - fall.t0) / 1000;
+      fall.vy += 1400 * dt; fall.y += fall.vy * dt; fall.rot += dt * 2.2;
+      fx = fall.x; fy = fall.y; rot = fall.rot;
+      if (fy > H + 260) { fall.done = true; phase = 'result'; }
+    } else if (plats.length) {
+      const p = pos[Math.min(idx, plats.length - 1)];
+      fx = p.x; fy = p.y;
+      const since = (t - landT) / 1000;
+      if (since < .25) squash = -.12 * (1 - since / .25);
+      if (phase === 'counting') squash += -.03;
+    }
+    if (phase === 'title' && !plats.length) { makePlats(); }
+    if (!(fall && fall.done)) drawFox(fx, fy, t, squash, rot);
+
+    // particles
+    parts = parts.filter(p => (p.life -= dt * 1.1) > 0);
+    for (const p of parts) {
+      p.vy += 420 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      cx.globalAlpha = Math.max(0, p.life); cx.fillStyle = p.col; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
+    }
+    cx.globalAlpha = 1;
+
+    // counting pulse ring (fixed rhythm, gives no hint of elapsed time)
+    if (phase === 'counting') {
+      cx.strokeStyle = 'rgba(255,179,163,.35)'; cx.lineWidth = 2;
+      cx.beginPath(); cx.ellipse(fx, fy + 2, 70 * SCALE, 12 * SCALE, 0, 0, 7); cx.stroke();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  addEventListener('resize', resize);
+  resize(); makePlats(); showBest();
+  setText('Count in your head', 'Fox Jump', 'You will hear how many seconds to wait, from 1 to 5. Press <kbd>Space</kbd> to start counting, press again to jump. Land 3 platforms in a row.');
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
