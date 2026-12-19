@@ -16,7 +16,7 @@
 
 ## 🧭 How I build
 
-<img src="./assets/v9/principles-fox.svg" alt="Four principles with equal weight: efficiency, convenience, security and universality. None of them is traded for another." width="100%">
+<img src="./assets/v9/principles-fox2.svg" alt="Four principles with equal weight: efficiency, convenience, security and universality. None of them is traded for another." width="100%">
 
 Every system I make rests on **four principles of equal weight: efficiency, convenience, security and universality**. I never trade one for another: a fast tool that leaks data, or a safe one nobody wants to use, is not finished work. Together they give the people who use my systems the best conditions to work.
 
