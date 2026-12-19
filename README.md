@@ -1,5 +1,5 @@
 <a href="https://github.com/EvilM0on">
-  <img src="./assets/banner.svg?v=3" alt="Ihor Butenko · Lawyer × Full-stack Developer · NINE TAILS web studio" width="100%">
+  <img src="./assets/v3/banner.svg" alt="Ihor Butenko · Lawyer × Full-stack Developer · NINE TAILS web studio" width="100%">
 </a>
 
 <p align="center">
@@ -9,9 +9,9 @@
   <img src="https://komarev.com/ghpvc/?username=EvilM0on&label=profile%20views&color=6A2817&style=for-the-badge" alt="Profile views">
 </p>
 
-<img src="./assets/terminal.svg?v=3" alt="whoami: Ihor Butenko, a lawyer who ships production software" width="100%">
+<img src="./assets/v3/terminal.svg" alt="whoami: Ihor Butenko, a lawyer who ships production software" width="100%">
 
-<img src="./assets/metrics.svg?v=3" alt="30k+ lines of TypeScript · 4 chat channels in one inbox · 3 CRM and intake systems · 5 UI languages" width="100%">
+<img src="./assets/v3/metrics.svg" alt="30k+ lines of TypeScript · 4 chat channels in one inbox · 3 CRM and intake systems · 5 UI languages" width="100%">
 
 ## 🦊 Featured work
 
@@ -19,24 +19,24 @@ I build software for businesses where paperwork, deadlines and people meet: law 
 
 <table>
   <tr>
-    <td width="50%"><img src="./assets/p-legal.svg?v=3" alt="Legalization CRM" width="100%"></td>
-    <td width="50%"><img src="./assets/p-moonspace.svg?v=3" alt="MOONSPACE recruitment CRM" width="100%"></td>
+    <td width="50%"><img src="./assets/v3/p-legal.svg" alt="Legalization CRM" width="100%"></td>
+    <td width="50%"><img src="./assets/v3/p-moonspace.svg" alt="MOONSPACE recruitment CRM" width="100%"></td>
   </tr>
   <tr>
     <td>🔒 Private · demo on request</td>
     <td>🔒 Private · demo on request</td>
   </tr>
   <tr>
-    <td width="50%"><img src="./assets/p-intake.svg?v=3" alt="Intake and case registry" width="100%"></td>
-    <td width="50%"><a href="https://ralen-group-vacancies.netlify.app/"><img src="./assets/p-jobs.svg?v=3" alt="Multilingual job board" width="100%"></a></td>
+    <td width="50%"><img src="./assets/v3/p-intake.svg" alt="Intake and case registry" width="100%"></td>
+    <td width="50%"><a href="https://ralen-group-vacancies.netlify.app/"><img src="./assets/v3/p-jobs.svg" alt="Multilingual job board" width="100%"></a></td>
   </tr>
   <tr>
     <td>🔒 Private · built for a Ukrainian NGO</td>
     <td>🌐 <a href="https://ralen-group-vacancies.netlify.app/">Live site</a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/p-sacred.svg?v=3" alt="sacred1rust" width="100%"></a></td>
-    <td width="50%"><img src="./assets/p-stream.svg?v=3" alt="Stream overlay packs for Twitch, YouTube, Kick and TikTok Live" width="100%"></td>
+    <td width="50%"><a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/v3/p-sacred.svg" alt="sacred1rust" width="100%"></a></td>
+    <td width="50%"><img src="./assets/v3/p-stream.svg" alt="Stream overlay packs for Twitch, YouTube, Kick and TikTok Live" width="100%"></td>
   </tr>
   <tr>
     <td>🦀 <a href="https://github.com/EvilM0on/sacred1rust">EvilM0on/sacred1rust</a></td>
@@ -46,7 +46,7 @@ I build software for businesses where paperwork, deadlines and people meet: law 
 
 ## 🔐 Ask your firm
 
-<img src="./assets/ask.svg?v=3" alt="Ask your firm: staff ask plain questions about today's work, deadlines and accounting. Six layers stand between a question and the data: identity, role, scope, document wall, answer filter and an AI air gap. Client data is never sent to an AI model." width="100%">
+<img src="./assets/v3/ask.svg" alt="Ask your firm: staff ask plain questions about today's work, deadlines and accounting. Six layers stand between a question and the data: identity, role, scope, document wall, answer filter and an AI air gap. Client data is never sent to an AI model." width="100%">
 
 My own design for the flagship CRM: a way to ask the firm questions in plain words without handing client data to anyone. Every answer is computed by the CRM's own code from the records the person is cleared to see, identity numbers are cut out before an answer is shown, and no AI model ever receives the firm's data.
 
@@ -70,16 +70,16 @@ My own design for the flagship CRM: a way to ask the firm questions in plain wor
 
 ## 🧰 Toolbox
 
-<img src="./assets/stack.svg?v=3" alt="Tech stack: TypeScript, React, Node.js, PostgreSQL, WebSocket, Telegram, WhatsApp, Railway, Netlify, Rust and more" width="100%">
+<img src="./assets/v3/stack.svg" alt="Tech stack: TypeScript, React, Node.js, PostgreSQL, WebSocket, Telegram, WhatsApp, Railway, Netlify, Rust and more" width="100%">
 
 ## 🎓 Education & path
 
-<img src="./assets/journey.svg?v=3" alt="LLM in AI, Digital and Cyber Law at Edge Hill University; Master of Law at Yaroslav Mudryi National Law University; founder of NINE TAILS" width="100%">
+<img src="./assets/v3/journey.svg" alt="LLM in AI, Digital and Cyber Law at Edge Hill University; Master of Law at Yaroslav Mudryi National Law University; founder of NINE TAILS" width="100%">
 
 ## 🎮 Fox Jump
 
 <a href="https://evilm0on.github.io/EvilM0on/play/">
-  <img src="./assets/game.svg?v=3" alt="Fox Jump: see a number from 1 to 5, count it in your head, press twice and land the fox on three floating platforms in a row. Click to play." width="100%">
+  <img src="./assets/v3/game.svg" alt="Fox Jump: see a number from 1 to 5, count it in your head, press twice and land the fox on three floating platforms in a row. Click to play." width="100%">
 </a>
 
 <p align="center"><a href="https://evilm0on.github.io/EvilM0on/play/"><b>▶ Play in your browser</b></a> · <kbd>Space</kbd> or tap · ±0.05 s to land · no install</p>
@@ -87,7 +87,7 @@ My own design for the flagship CRM: a way to ask the firm questions in plain wor
 <br>
 
 <a href="https://www.facebook.com/profile.php?id=61584933002822">
-  <img src="./assets/footer.svg?v=3" alt="Got a process that lives in spreadsheets? Let's turn it into a product your team actually enjoys using. NINE TAILS, Warsaw" width="100%">
+  <img src="./assets/v3/footer.svg" alt="Got a process that lives in spreadsheets? Let's turn it into a product your team actually enjoys using. NINE TAILS, Warsaw" width="100%">
 </a>
 
 <p align="center"><sub>The NINE TAILS fox is an original mascot. Layout, icons and animation hand-coded in SVG.</sub></p>
