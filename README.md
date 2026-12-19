@@ -23,32 +23,35 @@ Every system I make rests on **four principles of equal weight: efficiency, conv
 
 I build software for businesses where paperwork, deadlines and people meet: law firms, recruitment agencies and public organisations. Most of it is client work, so the code is private, and a live demo is available on request.
 
-<table>
-  <tr>
-    <td width="50%"><img src="./assets/cards7/legalization-crm.svg" alt="Legalization CRM" width="100%"></td>
-    <td width="50%"><img src="./assets/cards7/moonspace.svg" alt="MOONSPACE recruitment CRM" width="100%"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>🔒 Private · demo on request</sub></td>
-    <td align="center"><sub>🔒 Private · demo on request</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="./assets/cards7/intake-registry.svg" alt="Intake and case registry" width="100%"></td>
-    <td width="50%"><a href="https://ralen-group-vacancies.netlify.app/"><img src="./assets/cards7/job-board.svg" alt="Multilingual job board" width="100%"></a></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>🔒 Private · built for a Ukrainian NGO</sub></td>
-    <td align="center"><sub>🌐 <a href="https://ralen-group-vacancies.netlify.app/">Live site</a></sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/cards7/sacred-on-rust.svg" alt="Sacred on Rust" width="100%"></a></td>
-    <td width="50%"><img src="./assets/cards7/stream-overlays.svg" alt="Stream overlay packs for Twitch, YouTube, Kick and TikTok Live" width="100%"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>🦀 <a href="https://github.com/EvilM0on/sacred1rust">EvilM0on/sacred1rust</a></sub></td>
-    <td align="center"><sub>🎥 Overlay kits for every streaming platform</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="./assets/cards7/legalization-crm.svg" alt="Legalization CRM" width="100%">
+  <br><sub>🔒 Private · demo on request</sub>
+</p>
+
+<p align="center">
+  <img src="./assets/cards7/moonspace.svg" alt="MOONSPACE recruitment CRM" width="100%">
+  <br><sub>🔒 Private · demo on request</sub>
+</p>
+
+<p align="center">
+  <img src="./assets/cards7/intake-registry.svg" alt="Intake and case registry" width="100%">
+  <br><sub>🔒 Private · built for a Ukrainian NGO</sub>
+</p>
+
+<p align="center">
+  <a href="https://ralen-group-vacancies.netlify.app/"><img src="./assets/cards7/job-board.svg" alt="Multilingual job board" width="100%"></a>
+  <br><sub>🌐 <a href="https://ralen-group-vacancies.netlify.app/">Live site</a></sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/cards7/sacred-on-rust.svg" alt="Sacred on Rust" width="100%"></a>
+  <br><sub>🦀 <a href="https://github.com/EvilM0on/sacred1rust">EvilM0on/sacred1rust</a></sub>
+</p>
+
+<p align="center">
+  <img src="./assets/cards7/stream-overlays.svg" alt="Stream overlay packs for Twitch, YouTube, Kick and TikTok Live" width="100%">
+  <br><sub>🎥 Overlay kits for every streaming platform</sub>
+</p>
 
 ## 🔐 Ask your firm
 
