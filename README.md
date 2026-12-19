@@ -25,24 +25,24 @@ I build software for businesses where paperwork, deadlines and people meet: law 
 
 <table>
   <tr>
-    <td width="50%"><img src="./assets/cards-fx/legalization-crm.svg" alt="Legalization CRM" width="100%"></td>
-    <td width="50%"><img src="./assets/cards-fx/moonspace.svg" alt="MOONSPACE recruitment CRM" width="100%"></td>
+    <td width="50%"><img src="./assets/cards-fx2/legalization-crm.svg" alt="Legalization CRM" width="100%"></td>
+    <td width="50%"><img src="./assets/cards-fx2/moonspace.svg" alt="MOONSPACE recruitment CRM" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><sub>🔒 Private · demo on request</sub></td>
     <td align="center"><sub>🔒 Private · demo on request</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="./assets/cards-fx/intake-registry.svg" alt="Intake and case registry" width="100%"></td>
-    <td width="50%"><a href="https://ralen-group-vacancies.netlify.app/"><img src="./assets/cards-fx/job-board.svg" alt="Multilingual job board" width="100%"></a></td>
+    <td width="50%"><img src="./assets/cards-fx2/intake-registry.svg" alt="Intake and case registry" width="100%"></td>
+    <td width="50%"><a href="https://ralen-group-vacancies.netlify.app/"><img src="./assets/cards-fx2/job-board.svg" alt="Multilingual job board" width="100%"></a></td>
   </tr>
   <tr>
     <td align="center"><sub>🔒 Private · built for a Ukrainian NGO</sub></td>
     <td align="center"><sub>🌐 <a href="https://ralen-group-vacancies.netlify.app/">Live site</a></sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/cards-fx/sacred-on-rust.svg" alt="Sacred on Rust" width="100%"></a></td>
-    <td width="50%"><img src="./assets/cards-fx/stream-overlays.svg" alt="Stream overlay packs for Twitch, YouTube, Kick and TikTok Live" width="100%"></td>
+    <td width="50%"><a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/cards-fx2/sacred-on-rust.svg" alt="Sacred on Rust" width="100%"></a></td>
+    <td width="50%"><img src="./assets/cards-fx2/stream-overlays.svg" alt="Stream overlay packs for Twitch, YouTube, Kick and TikTok Live" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><sub>🦀 <a href="https://github.com/EvilM0on/sacred1rust">EvilM0on/sacred1rust</a></sub></td>
