@@ -1,5 +1,5 @@
 <a href="https://github.com/EvilM0on">
-  <img src="./assets/v9/banner.svg" alt="Ihor Butenko · Lawyer × Full-stack Developer · NINE TAILS web studio" width="100%">
+  <img src="./assets/v10/banner.svg" alt="Ihor Butenko · Lawyer × Full-stack Developer · NINE TAILS web studio" width="100%">
 </a>
 
 <p align="center">
@@ -10,13 +10,13 @@
   <img src="https://komarev.com/ghpvc/?username=EvilM0on&label=profile%20views&color=6A2817&style=for-the-badge" alt="Profile views">
 </p>
 
-<img src="./assets/v9/terminal.svg" alt="whoami: Ihor Butenko, a lawyer who ships production software" width="100%">
+<img src="./assets/v10/terminal.svg" alt="whoami: Ihor Butenko, a lawyer who ships production software" width="100%">
 
-<img src="./assets/v9/metrics.svg" alt="30k+ lines of TypeScript · 4 chat channels in one inbox · 3 CRM and intake systems · 5 UI languages" width="100%">
+<img src="./assets/v10/metrics.svg" alt="30k+ lines of TypeScript · 4 chat channels in one inbox · 3 CRM and intake systems · 5 UI languages" width="100%">
 
 ## 🧭 How I build
 
-<img src="./assets/v9/principles-fox2.svg" alt="Four principles with equal weight: efficiency, convenience, security and universality. None of them is traded for another." width="100%">
+<img src="./assets/v10/principles-fox2.svg" alt="Four principles with equal weight: efficiency, convenience, security and universality. None of them is traded for another." width="100%">
 
 Every system I make rests on **four principles of equal weight: efficiency, convenience, security and universality**. I never trade one for another: a fast tool that leaks data, or a safe one nobody wants to use, is not finished work. Together they give the people who use my systems the best conditions to work.
 
@@ -56,15 +56,15 @@ I build software for businesses where paperwork, deadlines and people meet: law 
 
 ## 🔐 Ask your firm
 
-<img src="./assets/v9/ask.svg" alt="Ask your firm: a staff member asks what is burning today and the CRM answers with three urgent cases, shown with demo data" width="100%">
+<img src="./assets/v10/ask.svg" alt="Ask your firm: a staff member asks what is burning today and the CRM answers with three urgent cases, shown with demo data" width="100%">
 
 My own design for the flagship CRM, and the clearest example of the four principles at once: staff ask the firm plain questions about today's work, deadlines, cases, the team and accounting, and get exact answers in a second, **without a single client record being handed to an AI**.
 
-<img src="./assets/v9/ask-catalog.svg" alt="The catalogue: 24 questions in 6 groups (today, deadlines, cases, team, money, find and brief), each one a ready recipe over the firm's own records" width="100%">
+<img src="./assets/v10/ask-catalog.svg" alt="The catalogue: 24 questions in 6 groups (today, deadlines, cases, team, money, find and brief), each one a ready recipe over the firm's own records" width="100%">
 
-<img src="./assets/v9/ask-engine.svg" alt="How a question finds its answer: the question is matched to one of 24 recipes by keywords and synonyms, the recipe runs a fixed count over the cases the person is cleared to see, ID numbers are cut and the answer is filled into a template. If nothing matches, the CRM says so and stops. Compared with a typical AI chat assistant." width="100%">
+<img src="./assets/v10/ask-engine.svg" alt="How a question finds its answer: the question is matched to one of 24 recipes by keywords and synonyms, the recipe runs a fixed count over the cases the person is cleared to see, ID numbers are cut and the answer is filled into a template. If nothing matches, the CRM says so and stops. Compared with a typical AI chat assistant." width="100%">
 
-<img src="./assets/v9/ask-layers.svg" alt="Six layers between a question and the data: identity, role, scope, document wall, answer filter and an AI air gap" width="100%">
+<img src="./assets/v10/ask-layers.svg" alt="Six layers between a question and the data: identity, role, scope, document wall, answer filter and an AI air gap" width="100%">
 
 - **A catalogue, not a guess.** Every question maps to a tested recipe; the answer is a count of real records, so it can be checked and is the same every time.
 - **Matched by words, not by data.** Keywords and synonyms choose the recipe. Nothing about clients is needed to understand the question.
@@ -91,16 +91,16 @@ My own design for the flagship CRM, and the clearest example of the four princip
 
 ## 🧰 Toolbox
 
-<img src="./assets/v9/stack.svg" alt="Tech stack: TypeScript, React, Node.js, PostgreSQL, WebSocket, Telegram, WhatsApp, Railway, Netlify, Rust and more" width="100%">
+<img src="./assets/v10/stack.svg" alt="Tech stack: TypeScript, React, Node.js, PostgreSQL, WebSocket, Telegram, WhatsApp, Railway, Netlify, Rust and more" width="100%">
 
 ## 🎓 Education & path
 
-<img src="./assets/v9/journey.svg" alt="LLM in AI, Digital and Cyber Law at Edge Hill University; Master of Law at Yaroslav Mudryi National Law University; founder of NINE TAILS" width="100%">
+<img src="./assets/v10/journey.svg" alt="LLM in AI, Digital and Cyber Law at Edge Hill University; Master of Law at Yaroslav Mudryi National Law University; founder of NINE TAILS" width="100%">
 
 ## 🎮 Fox Jump
 
 <a href="https://evilm0on.github.io/EvilM0on/play/">
-  <img src="./assets/v9/game.svg" alt="Fox Jump: see a number from 1 to 5, count it in your head, press twice and land the fox on three floating platforms in a row. Click to play." width="100%">
+  <img src="./assets/v10/game.svg" alt="Fox Jump: see a number from 1 to 5, count it in your head, press twice and land the fox on three floating platforms in a row. Click to play." width="100%">
 </a>
 
 <p align="center"><a href="https://evilm0on.github.io/EvilM0on/play/"><b>▶ Play in your browser</b></a> · <kbd>Space</kbd> or tap · ±0.05 s to land · no install</p>
@@ -108,7 +108,7 @@ My own design for the flagship CRM, and the clearest example of the four princip
 <br>
 
 <a href="https://www.facebook.com/profile.php?id=61584933002822">
-  <img src="./assets/v9/footer.svg" alt="Got a process that lives in spreadsheets? Let's turn it into a product your team actually enjoys using. NINE TAILS, Warsaw" width="100%">
+  <img src="./assets/v10/footer.svg" alt="Got a process that lives in spreadsheets? Let's turn it into a product your team actually enjoys using. NINE TAILS, Warsaw" width="100%">
 </a>
 
 <p align="center"><sub>The NINE TAILS fox is an original mascot. Layout, icons and animation hand-coded in SVG.</sub></p>
