@@ -146,7 +146,7 @@ def terminal():
         ('j', '  <tspan fill="#A9A6FF">"studio"</tspan>:      <tspan fill="#FFC9BC">"NINE TAILS — CRMs, sites &amp; business tools"</tspan>,'),
         ('j', '  <tspan fill="#A9A6FF">"law"</tspan>:         [<tspan fill="#FFC9BC">"Master of Law"</tspan>, <tspan fill="#FFC9BC">"LLM in AI, Digital &amp; Cyber Law"</tspan>],'),
         ('j', '  <tspan fill="#A9A6FF">"building"</tspan>:    <tspan fill="#FFC9BC">"Legalization CRM for immigration lawyers"</tspan>,'),
-        ('j', '  <tspan fill="#A9A6FF">"focus"</tspan>:       [<tspan fill="#FFC9BC">"realtime sync"</tspan>, <tspan fill="#FFC9BC">"messenger integrations"</tspan>, <tspan fill="#FFC9BC">"GDPR by design"</tspan>],'),
+        ('j', '  <tspan fill="#A9A6FF">"principles"</tspan>:  [<tspan fill="#FFC9BC">"efficiency"</tspan>, <tspan fill="#FFC9BC">"convenience"</tspan>, <tspan fill="#FFC9BC">"security"</tspan>, <tspan fill="#FFC9BC">"universality"</tspan>],'),
         ('j', '  <tspan fill="#A9A6FF">"speaks"</tspan>:      [<tspan fill="#FFC9BC">"UA"</tspan>, <tspan fill="#FFC9BC">"RU"</tspan>, <tspan fill="#FFC9BC">"EN"</tspan>, <tspan fill="#FFC9BC">"PL"</tspan>],'),
         ('j', '  <tspan fill="#A9A6FF">"after_hours"</tspan>: <tspan fill="#FFC9BC">"exploring a Rust port of Sacred Gold"</tspan>'),
         ('j', '}'),
@@ -734,3 +734,60 @@ if __name__ == '__main__':
     with open(os.path.join(OUT, 'ask-engine.svg'), 'w') as f:
         f.write(ask_engine())
     print('catalogue + engine written')
+
+# ---------------------------------------------------------------- the four principles
+import re as _re
+def _lucide(n):
+    s = open(f'/home/claude/build/lucide/package/icons/{n}.svg').read()
+    return ''.join(_re.findall(r'<(?:path|circle|rect|line|polyline)[^>]*/>', s))
+def principles():
+    W, H = 1280, 600
+    items = [
+        ('Efficiency', 'zap', '#FF9E8A', ['Work moves without waiting:', 'the system does the routine.'],
+         ['Realtime sync for the team', 'Tasks made from deadlines', 'Answers in one second']),
+        ('Convenience', 'mouse-pointer-click', '#F3B6C8', ['Everything a person needs,', 'one click or one key away.'],
+         ['One inbox for four channels', 'Ctrl+K finds anything', 'Menus per role, offline mode']),
+        ('Security', 'shield-check', '#A9A6FF', ['Each person sees exactly', 'what their work needs.'],
+         ['Roles checked by the server', 'ID numbers cut from outputs', 'No client data sent to AI']),
+        ('Universality', 'layers', '#8FB0FF', ['One solid core that adapts', 'to any firm and any device.'],
+         ['Legal, HR and NGO systems', 'Five interface languages', 'Desktop, phone, any host']),
+    ]
+    css = ''
+    body = frame(W, H)
+    body += ('<text x="640" y="66" text-anchor="middle" font-size="14" font-weight="600" letter-spacing="5" fill="#FFB3A3">FOUR PRINCIPLES · EQUAL WEIGHT</text>'
+             '<text x="640" y="116" text-anchor="middle" font-size="40" font-weight="800" fill="#F7F1F9">Efficient. Convenient. <tspan fill="url(#tail)">Secure. Universal.</tspan></text>'
+             '<text x="640" y="150" text-anchor="middle" font-size="16.5" fill="#CFC7DA">None of them is traded for another. Together they give the people who use my systems the best conditions to work.</text>')
+    cw, gx, y0 = 273, 20, 186
+    for i, (t, ic, col, lead, pts) in enumerate(items):
+        x = 64 + i * (cw + gx)
+        css += f'.pr{i}{{animation:fadeUp .7s ease-out {0.15*i:.2f}s both}}'
+        body += (f'<g class="pr{i}"><rect x="{x}" y="{y0}" width="{cw}" height="330" rx="20" fill="{col}" fill-opacity=".06" stroke="{col}" stroke-opacity=".38"/>'
+                 f'<rect x="{x+22}" y="{y0+22}" width="56" height="56" rx="16" fill="{col}" fill-opacity=".14"/>'
+                 f'<g transform="translate({x+34} {y0+34}) scale(1.3333)" fill="none" stroke="{col}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{_lucide(ic)}</g>'
+                 f'<circle cx="{x+cw-30}" cy="{y0+38}" r="4" fill="#FF8A3D"/>'
+                 f'<text x="{x+22}" y="{y0+116}" font-size="23" font-weight="800" fill="#F7F1F9">{t}</text>'
+                 f'<text x="{x+22}" y="{y0+146}" font-size="14.5" fill="#E4DDF0">{lead[0]}</text>'
+                 f'<text x="{x+22}" y="{y0+166}" font-size="14.5" fill="#E4DDF0">{lead[1]}</text>'
+                 f'<line x1="{x+22}" y1="{y0+190}" x2="{x+cw-22}" y2="{y0+190}" stroke="#ffffff" stroke-opacity=".09"/>')
+        for k, p in enumerate(pts):
+            yy = y0 + 220 + k * 34
+            body += (f'<path d="M{x+24} {yy-5} l4 4 l7 -8" stroke="{col}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+                     f'<text x="{x+44}" y="{yy}" font-size="13.5" fill="#CFC7DA">{p}</text>')
+        body += '</g>'
+    # equal-weight scale under the cards
+    by = 548
+    css += '.eq{animation:fadeIn .8s ease-out .8s both}'
+    body += f'<g class="eq"><line x1="{64+cw/2}" y1="{by}" x2="{64+3*(cw+gx)+cw/2}" y2="{by}" stroke="#FFB3A3" stroke-width="2" stroke-opacity=".45"/>'
+    for i in range(4):
+        cxp = 64 + i * (cw + gx) + cw / 2
+        body += f'<line x1="{cxp}" y1="{y0+330}" x2="{cxp}" y2="{by}" stroke="#ffffff" stroke-opacity=".15" stroke-dasharray="3 4"/><circle cx="{cxp}" cy="{by}" r="6" fill="#140B10" stroke="url(#tail)" stroke-width="2"/>'
+        if i < 3:
+            body += (f'<rect x="{cxp + (cw+gx)/2 - 13}" y="{by-11}" width="26" height="22" rx="11" fill="#140B10" stroke="#FFB3A3" stroke-opacity=".45"/>'
+                     f'<text x="{cxp + (cw+gx)/2}" y="{by+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#FFB3A3">=</text>')
+    body += '</g>'
+    return svg(W, H, body, css)
+
+if __name__ == '__main__':
+    with open(os.path.join(OUT, 'principles.svg'), 'w') as f:
+        f.write(principles())
+    print('principles written')
