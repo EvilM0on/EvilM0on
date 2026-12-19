@@ -25,28 +25,28 @@ I build software for businesses where paperwork, deadlines and people meet: law 
 
 <table>
   <tr>
-    <td width="50%"><img src="./assets/v8/p-legal.svg" alt="Legalization CRM" width="100%"></td>
-    <td width="50%"><img src="./assets/v8/p-moonspace.svg" alt="MOONSPACE recruitment CRM" width="100%"></td>
+    <td width="50%"><img src="./assets/cards/legalization-crm.png" alt="Legalization CRM" width="100%"></td>
+    <td width="50%"><img src="./assets/cards/moonspace.png" alt="MOONSPACE recruitment CRM" width="100%"></td>
   </tr>
   <tr>
-    <td>🔒 Private · demo on request</td>
-    <td>🔒 Private · demo on request</td>
+    <td align="center"><sub>🔒 Private · demo on request</sub></td>
+    <td align="center"><sub>🔒 Private · demo on request</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="./assets/v8/p-intake.svg" alt="Intake and case registry" width="100%"></td>
-    <td width="50%"><a href="https://ralen-group-vacancies.netlify.app/"><img src="./assets/v8/p-jobs.svg" alt="Multilingual job board" width="100%"></a></td>
+    <td width="50%"><img src="./assets/cards/intake-registry.png" alt="Intake and case registry" width="100%"></td>
+    <td width="50%"><a href="https://ralen-group-vacancies.netlify.app/"><img src="./assets/cards/job-board.png" alt="Multilingual job board" width="100%"></a></td>
   </tr>
   <tr>
-    <td>🔒 Private · built for a Ukrainian NGO</td>
-    <td>🌐 <a href="https://ralen-group-vacancies.netlify.app/">Live site</a></td>
+    <td align="center"><sub>🔒 Private · built for a Ukrainian NGO</sub></td>
+    <td align="center"><sub>🌐 <a href="https://ralen-group-vacancies.netlify.app/">Live site</a></sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/v8/p-sacred.svg" alt="sacred1rust" width="100%"></a></td>
-    <td width="50%"><img src="./assets/v8/p-stream.svg" alt="Stream overlay packs for Twitch, YouTube, Kick and TikTok Live" width="100%"></td>
+    <td width="50%"><a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/cards/sacred1rust.png" alt="sacred1rust" width="100%"></a></td>
+    <td width="50%"><img src="./assets/cards/stream-overlays.png" alt="Stream overlay packs for Twitch, YouTube, Kick and TikTok Live" width="100%"></td>
   </tr>
   <tr>
-    <td>🦀 <a href="https://github.com/EvilM0on/sacred1rust">EvilM0on/sacred1rust</a></td>
-    <td>🎥 Overlay kits for every streaming platform</td>
+    <td align="center"><sub>🦀 <a href="https://github.com/EvilM0on/sacred1rust">EvilM0on/sacred1rust</a></sub></td>
+    <td align="center"><sub>🎥 Overlay kits for every streaming platform</sub></td>
   </tr>
 </table>
 
