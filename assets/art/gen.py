@@ -1,0 +1,326 @@
+#!/usr/bin/env python3
+"""Generates the NINE TAILS profile SVGs."""
+import base64, os, random
+from PIL import ImageFont
+_FT={}
+def tw(t, size, w=600):
+    k=(size,w)
+    if k not in _FT: _FT[k]=ImageFont.truetype(f'/tmp/onest{w}.ttf', size)
+    return _FT[k].getlength(t.replace('&amp;','&'))
+
+
+B = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(B, 'out', 'assets')
+os.makedirs(OUT, exist_ok=True)
+
+def b64(path):
+    with open(path, 'rb') as f:
+        return base64.b64encode(f.read()).decode()
+
+F = os.path.join(B, 'package', 'files')
+FONTS = ''.join(
+    f"@font-face{{font-family:'Onest';font-weight:{w};src:url(data:font/woff2;base64,{b64(os.path.join(F, f'onest-latin-{w}-normal.woff2'))}) format('woff2');}}"
+    for w in (400, 600, 800))
+
+BASE_CSS = FONTS + """
+text{font-family:'Onest','Segoe UI',Inter,system-ui,sans-serif}
+.mono{font-family:'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shine{0%{transform:translateX(-400px)}60%,100%{transform:translateX(1400px)}}
+"""
+
+DEFS = """
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#6A2817"/><stop offset=".45" stop-color="#140B10"/><stop offset="1" stop-color="#0D2156"/>
+</linearGradient>
+<linearGradient id="tail" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#FF9E8A"/><stop offset=".55" stop-color="#F3B6C8"/><stop offset="1" stop-color="#A9A6FF"/>
+</linearGradient>
+<linearGradient id="nameg" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FFE1D9"/><stop offset="1" stop-color="#FFB3A3"/>
+</linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".07"/><stop offset="1" stop-color="#ffffff" stop-opacity=".02"/>
+</linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#FF9E8A" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".08"/><stop offset="1" stop-color="#A9A6FF" stop-opacity=".55"/>
+</linearGradient>
+<linearGradient id="shineg" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+"""
+
+def svg(w, h, body, extra_css=''):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none">'
+            f'<style>{BASE_CSS}{extra_css}</style><defs>{DEFS}</defs>{body}</svg>')
+
+def frame(w, h, r=28):
+    """Dark glass panel with gradient edge."""
+    return (f'<rect width="{w}" height="{h}" rx="{r}" fill="url(#sky)"/>'
+            f'<rect width="{w}" height="{h}" rx="{r}" fill="#0b070c" opacity=".55"/>'
+            f'<rect x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="{r-1}" stroke="url(#edge)" stroke-width="1.5"/>')
+
+def stars(w, h, n, seed=7, avoid=None):
+    rnd = random.Random(seed); out = []
+    for i in range(n):
+        x, y = rnd.uniform(10, w - 10), rnd.uniform(10, h - 10)
+        r = rnd.choice([.6, .8, 1, 1.2, 1.6])
+        d = rnd.uniform(0, 6); dur = rnd.uniform(2.5, 6)
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" '
+                   f'style="animation:twinkle {dur:.1f}s ease-in-out {d:.1f}s infinite;opacity:.3"/>')
+    return ''.join(out)
+
+def esc(s):
+    return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+# ---------------------------------------------------------------- banner
+def banner(bg=None):
+    W, H = 1280, 440
+    if bg:
+        art = (f'<clipPath id="clipb"><rect width="{W}" height="{H}" rx="28"/></clipPath>'
+               f'<g clip-path="url(#clipb)"><image href="data:image/jpeg;base64,{b64(bg)}" '
+               f'width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice"/>'
+               f'<rect width="{W}" height="{H}" fill="url(#fadeL)"/>'
+               f'{stars(700, H, 46, 3)}'
+               f'<rect width="420" height="{H}" fill="url(#shineg)" style="animation:shine 9s ease-in-out 1.5s infinite"/></g>'
+               f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="27" stroke="url(#edge)" stroke-width="1.5"/>')
+    else:
+        fox = b64(os.path.join(B, 'fox.webp'))
+        art = (frame(W, H) + stars(W, H, 70, 3) +
+               '<circle cx="1040" cy="215" r="175" fill="url(#moon)"/>'
+               f'<image href="data:image/webp;base64,{fox}" x="860" y="40" width="360" height="360" style="animation:drift 6s ease-in-out infinite"/>')
+    words = ['CRM systems', 'legal-tech products', 'realtime web apps', 'business automation']
+    cyc = len(words) * 3
+    word_css = ''.join(
+        f'.w{i}{{opacity:0;animation:cyc {cyc}s linear {i*3}s infinite}}' for i in range(len(words)))
+    pct = 100 / len(words)
+    css = (word_css +
+           f'@keyframes cyc{{0%{{opacity:0;transform:translateY(10px)}}{pct*0.12:.1f}%{{opacity:1;transform:translateY(0)}}'
+           f'{pct*0.88:.1f}%{{opacity:1;transform:translateY(0)}}{pct:.1f}%{{opacity:0;transform:translateY(-10px)}}100%{{opacity:0}}}}'
+           '.a1{animation:fadeUp .9s ease-out both}.a2{animation:fadeUp .9s ease-out .25s both}'
+           '.a3{animation:fadeUp .9s ease-out .5s both}.a4{animation:fadeUp .9s ease-out .75s both}.a5{animation:fadeUp .9s ease-out 1s both}')
+    extra_defs = ('<defs><linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0">'
+                  '<stop offset="0" stop-color="#0b070c" stop-opacity=".78"/><stop offset=".45" stop-color="#0b070c" stop-opacity=".45"/>'
+                  '<stop offset=".7" stop-color="#0b070c" stop-opacity="0"/></linearGradient>'
+                  '<radialGradient id="moon"><stop offset="0" stop-color="#FFD9CF" stop-opacity=".55"/>'
+                  '<stop offset=".6" stop-color="#FF9E8A" stop-opacity=".12"/><stop offset="1" stop-color="#FF9E8A" stop-opacity="0"/></radialGradient></defs>')
+    chips = [('Warsaw, Poland', 0), ('LLM · AI, Digital &amp; Cyber Law', 1), ('TypeScript · React · PostgreSQL', 2)]
+    chip_svg, x = '', 80
+    widths = [44 + tw(t, 14.5) for t, _ in chips]
+    for (t, i), cw in zip(chips, widths):
+        chip_svg += (f'<g class="a5"><rect x="{x}" y="352" width="{cw:.0f}" height="34" rx="17" fill="#0b070c" fill-opacity=".62" stroke="#ffffff" stroke-opacity=".18"/>'
+                     f'<circle cx="{x+18}" cy="369" r="4" fill="{["#FF9E8A","#A9A6FF","#3D7BFF"][i]}"/>'
+                     f'<text x="{x+31}" y="374" font-size="14.5" font-weight="600" fill="#EDE6F2">{t}</text></g>')
+        x += cw + 12
+    cyc_text = ''.join(f'<tspan class="w{i}" x="172" fill="#8FB0FF" font-weight="600">{w}</tspan>' for i, w in enumerate(words))
+    body = (extra_defs + art +
+            '<g class="a1"><rect x="80" y="86" width="26" height="3" rx="1.5" fill="url(#tail)"/>'
+            '<text x="118" y="92" font-size="14" font-weight="600" letter-spacing="5" fill="#FFB3A3">NINE TAILS · WEB STUDIO</text></g>'
+            '<text class="a2" x="76" y="186" font-size="78" font-weight="800" letter-spacing="-1.5" fill="url(#nameg)">Ihor Butenko</text>'
+            '<text class="a3" x="80" y="238" font-size="28" font-weight="600" fill="#D9D3FF">Lawyer <tspan fill="#FF9E8A">×</tspan> Full-stack Developer</text>'
+            f'<g class="a4"><text x="80" y="296" font-size="23" font-weight="400" fill="#E8E2EE">I build</text>'
+            f'<text y="296" font-size="23">{cyc_text}</text></g>'
+            + chip_svg)
+    return svg(W, H, body, css)
+
+# ---------------------------------------------------------------- terminal
+def terminal():
+    W, H = 1280, 548
+    L = [
+        ('cmd', 'whoami'),
+        ('out', '<tspan fill="#FFB3A3">Ihor Butenko</tspan> — a lawyer who ships production software'),
+        ('cmd', 'cat about.json'),
+        ('j', '{'),
+        ('j', '  <tspan fill="#A9A6FF">"based_in"</tspan>:    <tspan fill="#FFC9BC">"Warsaw, Poland"</tspan>,'),
+        ('j', '  <tspan fill="#A9A6FF">"studio"</tspan>:      <tspan fill="#FFC9BC">"NINE TAILS — CRMs, sites &amp; business tools"</tspan>,'),
+        ('j', '  <tspan fill="#A9A6FF">"law"</tspan>:         [<tspan fill="#FFC9BC">"Master of Law"</tspan>, <tspan fill="#FFC9BC">"LLM in AI, Digital &amp; Cyber Law"</tspan>],'),
+        ('j', '  <tspan fill="#A9A6FF">"building"</tspan>:    <tspan fill="#FFC9BC">"Legalization CRM for immigration lawyers"</tspan>,'),
+        ('j', '  <tspan fill="#A9A6FF">"focus"</tspan>:       [<tspan fill="#FFC9BC">"realtime sync"</tspan>, <tspan fill="#FFC9BC">"messenger integrations"</tspan>, <tspan fill="#FFC9BC">"GDPR by design"</tspan>],'),
+        ('j', '  <tspan fill="#A9A6FF">"speaks"</tspan>:      [<tspan fill="#FFC9BC">"UA"</tspan>, <tspan fill="#FFC9BC">"RU"</tspan>, <tspan fill="#FFC9BC">"EN"</tspan>, <tspan fill="#FFC9BC">"PL"</tspan>],'),
+        ('j', '  <tspan fill="#A9A6FF">"after_hours"</tspan>: <tspan fill="#FFC9BC">"exploring a Rust port of Sacred Gold"</tspan>'),
+        ('j', '}'),
+    ]
+    css, rows, y, t = '', '', 108, 0.4
+    for i, (k, s) in enumerate(L):
+        css += f'.l{i}{{animation:fadeIn .25s ease-out {t:.2f}s both}}'
+        if k == 'cmd':
+            rows += (f'<text class="mono l{i}" x="56" y="{y}" font-size="19"><tspan fill="#FF9E8A">ihor@ninetails</tspan>'
+                     f'<tspan fill="#6f6680">:</tspan><tspan fill="#8FB0FF">~</tspan><tspan fill="#6f6680">$ </tspan>'
+                     f'<tspan fill="#F4EEF7">{s}</tspan></text>')
+            t += 0.7
+        else:
+            rows += f'<text class="mono l{i}" x="56" y="{y}" font-size="17.5" fill="#CFC7DA" xml:space="preserve">{s}</text>'
+            t += 0.18
+        y += 32 if k != 'out' else 44
+    css += f'.cur{{animation:fadeIn .1s {t:.2f}s both}}.cur rect{{animation:blink 1.1s step-end infinite}}'
+    rows += (f'<g class="cur"><text class="mono" x="56" y="{y+6}" font-size="19"><tspan fill="#FF9E8A">ihor@ninetails</tspan>'
+             f'<tspan fill="#6f6680">:</tspan><tspan fill="#8FB0FF">~</tspan><tspan fill="#6f6680">$ </tspan></text>'
+             f'<rect x="246" y="{y-12}" width="11" height="22" fill="#FF9E8A"/></g>')
+    head = ('<circle cx="40" cy="40" r="7" fill="#FF6B5E"/><circle cx="64" cy="40" r="7" fill="#F4B860"/><circle cx="88" cy="40" r="7" fill="#58C77A"/>'
+            f'<text class="mono" x="{W/2}" y="46" text-anchor="middle" font-size="15" fill="#8a8197">ihor@ninetails — zsh — 120×32</text>'
+            f'<line x1="0" y1="70" x2="{W}" y2="70" stroke="#ffffff" stroke-opacity=".08"/>')
+    return svg(W, H, frame(W, H, 22) + head + rows, css)
+
+# ---------------------------------------------------------------- metrics strip
+def metrics():
+    W, H = 1280, 150
+    items = [('30k+', 'lines of TypeScript, flagship CRM'), ('4', 'chat channels in one inbox'),
+             ('3', 'CRM &amp; intake systems built'), ('5', 'UI languages shipped')]
+    cw = (W - 3 * 20) / 4
+    body, css = '', ''
+    for i, (n, l) in enumerate(items):
+        x = i * (cw + 20)
+        css += f'.m{i}{{animation:fadeUp .8s ease-out {0.15*i:.2f}s both}}'
+        body += (f'<g class="m{i}"><rect x="{x+.75}" y=".75" width="{cw-1.5}" height="{H-1.5}" rx="22" fill="#140B10"/>'
+                 f'<rect x="{x+.75}" y=".75" width="{cw-1.5}" height="{H-1.5}" rx="22" fill="url(#card)" stroke="url(#edge)" stroke-width="1.5"/>'
+                 f'<text x="{x+30}" y="78" font-size="50" font-weight="800" fill="url(#tail)">{n}</text>'
+                 f'<text x="{x+30}" y="114" font-size="15.5" font-weight="400" fill="#CFC7DA">{l}</text></g>')
+    return svg(W, H, body, css)
+
+# ---------------------------------------------------------------- stack
+def stack():
+    groups = [
+        ('Frontend', '#FF9E8A', ['TypeScript', 'React 19', 'Vite', 'Tailwind CSS 4', 'HTML / CSS', 'IndexedDB', 'i18n']),
+        ('Backend', '#F3B6C8', ['Node.js 22', 'Express 5', 'WebSocket', 'PostgreSQL', 'SQLite', 'REST APIs', 'TOTP 2FA']),
+        ('Integrations', '#C9B8FF', ['Telegram', 'WhatsApp', 'Android SMS', 'IMAP / SMTP', 'Meta Lead Ads', 'Google Sheets', 'Apps Script']),
+        ('Documents &amp; AI', '#A9A6FF', ['Tesseract OCR', 'PDF.js', 'pdf-lib', 'DOCX', 'Claude Code', 'Gemini']),
+        ('Ship &amp; Ops', '#8FB0FF', ['Railway', 'Netlify', 'GitHub', 'Cloudflare Turnstile', 'Google Drive backups']),
+        ('Exploring', '#3D7BFF', ['Rust', 'Bevy', 'Game reverse-engineering']),
+    ]
+    W = 1280; pad = 40; y = 104; rows = ''
+    for gi, (g, col, items) in enumerate(groups):
+        rows += (f'<g style="animation:fadeUp .7s ease-out {0.12*gi:.2f}s both"><circle cx="{pad+6}" cy="{y-6}" r="6" fill="{col}"/>'
+                 f'<text x="{pad+22}" y="{y}" font-size="17" font-weight="600" fill="#F4EEF7">{g}</text>')
+        x = 270
+        for it in items:
+            w = 36 + tw(it, 15)
+            rows += (f'<rect x="{x}" y="{y-25}" width="{w:.0f}" height="36" rx="18" fill="{col}" fill-opacity=".10" stroke="{col}" stroke-opacity=".45"/>'
+                     f'<text x="{x+w/2:.0f}" y="{y-1}" text-anchor="middle" font-size="15" font-weight="600" fill="#EFE8F4">{it}</text>')
+            x += w + 10
+        rows += '</g>'
+        y += 58
+    H = y - 10
+    head = (f'<text x="{pad}" y="58" font-size="14" font-weight="600" letter-spacing="4" fill="#FFB3A3">TECH STACK</text>'
+            f'<text x="{W-pad}" y="58" text-anchor="end" font-size="14" fill="#8a8197">used in production, not just tutorials</text>')
+    return svg(W, H, frame(W, H) + head + rows)
+
+# ---------------------------------------------------------------- journey
+def journey():
+    W, H = 1280, 520
+    edu = [('Edge Hill University', 'England, UK', 'LLM · AI, Digital &amp; Cyber Law', 'Law of AI systems, data protection, cybersecurity'),
+           ('Yaroslav Mudryi National Law University', 'Kharkiv, Ukraine', 'Master of Law', '5.5 years · one of Ukraine’s leading law schools')]
+    work = [('Founder · Full-stack Developer', 'NINE TAILS', 'CRMs, websites and business tools for law &amp; HR firms'),
+            ('Legal Consultant', 'Poland', 'Ukrainian &amp; Polish law, incl. inheritance cases'),
+            ('Recruiter', 'Recruitment agency, Poland', 'Built the team’s recruitment CRM from the inside'),
+            ('Contracts Department', 'Law firm', 'Drafting and reviewing commercial contracts'),
+            ('Enforcement &amp; Debt Recovery', 'Legal department', 'Enforcement proceedings and collections')]
+    def col(x, title, items, kind, base_delay):
+        s = f'<text x="{x}" y="64" font-size="14" font-weight="600" letter-spacing="4" fill="#FFB3A3">{title}</text>'
+        y = 112
+        s += f'<line x1="{x+7}" y1="{y-8}" x2="{x+7}" y2="{y + (len(items)-1)*(150 if kind=="edu" else 76)}" stroke="url(#tail)" stroke-opacity=".5" stroke-width="2"/>'
+        for i, it in enumerate(items):
+            d = base_delay + i * 0.15
+            s += f'<g style="animation:fadeUp .7s ease-out {d:.2f}s both">'
+            s += f'<circle cx="{x+7}" cy="{y-6}" r="7" fill="#140B10" stroke="{"#FF9E8A" if i==0 else "#A9A6FF"}" stroke-width="3"/>'
+            if kind == 'edu':
+                n, place, deg, note = it
+                s += (f'<text x="{x+32}" y="{y}" font-size="21" font-weight="800" fill="#F7F1F9">{deg}</text>'
+                      f'<text x="{x+32}" y="{y+30}" font-size="17" font-weight="600" fill="#D9D3FF">{n}</text>'
+                      f'<text x="{x+32}" y="{y+56}" font-size="15" fill="#A79FB3">{place} · {note}</text>')
+                y += 150
+            else:
+                role, org, note = it
+                s += (f'<text x="{x+32}" y="{y}" font-size="18" font-weight="800" fill="#F7F1F9">{role} <tspan font-weight="400" fill="#FFB3A3">@ {org}</tspan></text>'
+                      f'<text x="{x+32}" y="{y+26}" font-size="15" fill="#A79FB3">{note}</text>')
+                y += 76
+            s += '</g>'
+        return s
+    seal = ('<g transform="translate(64 390)"><g style="animation:fadeUp .7s ease-out .5s both">'
+            '<rect width="470" height="86" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>'
+            '<text x="24" y="36" font-size="16" font-weight="600" fill="#F4EEF7">Why it matters</text>'
+            '<text x="24" y="62" font-size="14.5" fill="#B9B0C6">I design software with the legal side built in: roles, audit</text>'
+            '<text x="24" y="80" font-size="14.5" fill="#B9B0C6">trails, retention and DSAR flows from day one.</text></g></g>')
+    return svg(W, H, frame(W, H) + col(64, 'EDUCATION', edu, 'edu', 0) + seal +
+               f'<line x1="600" y1="40" x2="600" y2="{H-40}" stroke="#fff" stroke-opacity=".07"/>' +
+               col(650, 'EXPERIENCE', work, 'work', 0.3))
+
+# ---------------------------------------------------------------- project cards
+def project(name, tag, desc_lines, chips, accent, icon):
+    W, H = 620, 300
+    d = ''.join(f'<text x="36" y="{148+i*25}" font-size="16" fill="#CFC7DA">{l}</text>' for i, l in enumerate(desc_lines))
+    x, c = 36, ''
+    for ch in chips:
+        w = 30 + tw(ch, 13)
+        c += (f'<rect x="{x}" y="236" width="{w:.0f}" height="30" rx="15" fill="{accent}" fill-opacity=".12" stroke="{accent}" stroke-opacity=".45"/>'
+              f'<text x="{x+w/2:.0f}" y="256" text-anchor="middle" font-size="13" font-weight="600" fill="#EFE8F4">{ch}</text>')
+        x += w + 8
+    body = (f'<clipPath id="cp"><rect width="{W}" height="{H}" rx="24"/></clipPath>' + frame(W, H, 24) +
+            f'<g clip-path="url(#cp)"><circle cx="{W-70}" cy="70" r="120" fill="{accent}" opacity=".10"/>'
+            f'<rect width="300" height="{H}" fill="url(#shineg)" style="animation:shine 7s ease-in-out 1s infinite"/></g>'
+            f'<g transform="translate({W-104} 34)" stroke="{accent}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">{icon}</g>'
+            f'<text x="36" y="58" font-size="13" font-weight="600" letter-spacing="3.5" fill="{accent}">{tag}</text>'
+            f'<text x="36" y="102" font-size="30" font-weight="800" fill="#F7F1F9">{name}</text>'
+            + d + c)
+    return svg(W, H, body)
+
+ICONS = {
+    'scale': '<path d="M34 8v52M14 60h40M8 22h52M18 22l-10 20a10 10 0 0 0 20 0zM50 22l-10 20a10 10 0 0 0 20 0z"/>',
+    'users': '<circle cx="24" cy="20" r="10"/><path d="M6 58c0-12 8-20 18-20s18 8 18 20"/><circle cx="48" cy="24" r="8"/><path d="M46 38c8 0 16 6 16 18"/>',
+    'form': '<rect x="10" y="6" width="48" height="56" rx="6"/><path d="M20 22h28M20 34h28M20 46h16"/>',
+    'globe': '<circle cx="34" cy="34" r="26"/><path d="M8 34h52M34 8c10 10 10 42 0 52M34 8c-10 10-10 42 0 52"/>',
+    'sword': '<path d="M50 8l10 0 0 10-30 30-10-10zM18 38l12 12M10 58l12-12M14 44l10 10"/>',
+    'cast': '<rect x="6" y="12" width="56" height="38" rx="6"/><path d="M24 60h20M34 50v10"/><circle cx="34" cy="31" r="7"/>',
+}
+
+def footer():
+    W, H = 1280, 380
+    art = b64(os.path.join(B, 'moon.jpg'))
+    body = ('<defs><linearGradient id="fadeF" x1="0" y1="0" x2="1" y2="0">'
+            '<stop offset="0" stop-color="#0b070c" stop-opacity=".6"/><stop offset=".55" stop-color="#0b070c" stop-opacity=".2"/>'
+            '<stop offset=".75" stop-color="#0b070c" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="clipf"><rect width="{W}" height="{H}" rx="28"/></clipPath></defs>'
+            f'<g clip-path="url(#clipf)"><image href="data:image/jpeg;base64,{art}" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice"/>'
+            f'<rect width="{W}" height="{H}" fill="url(#fadeF)"/>{stars(700, H, 30, 11)}</g>'
+            f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="27" stroke="url(#edge)" stroke-width="1.5"/>'
+            '<g style="animation:fadeUp .9s ease-out both"><text x="72" y="140" font-size="40" font-weight="800" fill="url(#nameg)">Got a process that lives</text>'
+            '<text x="72" y="190" font-size="40" font-weight="800" fill="url(#nameg)">in spreadsheets?</text></g>'
+            '<text x="72" y="238" font-size="20" fill="#D9D3FF" style="animation:fadeUp .9s ease-out .3s both">Let’s turn it into a product your team actually enjoys using.</text>'
+            '<g style="animation:fadeUp .9s ease-out .6s both"><rect x="72" y="270" width="26" height="3" rx="1.5" fill="url(#tail)"/>'
+            '<text x="110" y="277" font-size="14" font-weight="600" letter-spacing="5" fill="#FFB3A3">NINE TAILS · WARSAW</text></g>')
+    return svg(W, H, body)
+
+if __name__ == '__main__':
+    import sys
+    bg = sys.argv[1] if len(sys.argv) > 1 else None
+    files = {'banner.svg': banner(bg), 'terminal.svg': terminal(), 'metrics.svg': metrics(),
+             'stack.svg': stack(), 'journey.svg': journey(), 'footer.svg': footer()}
+    projects = {
+        'p-legal.svg': project('Legalization CRM', 'FLAGSHIP · NINE TAILS',
+            ['Runs an immigration law firm end to end: from the', 'first messenger lead to the residence card. Cases,',
+             'deadlines, filings, payments, client portal, GDPR.'], ['TypeScript', 'React', 'PostgreSQL', 'WebSocket'], '#FF9E8A', ICONS['scale']),
+        'p-moonspace.svg': project('MOONSPACE', 'RECRUITMENT CRM',
+            ['Realtime multi-user CRM for a recruitment agency:', 'offline queue, server-side permissions, 2FA, and', 'Telegram / WhatsApp / SMS / email in one inbox.'],
+            ['Node.js', 'React', 'IndexedDB', 'TOTP'], '#C9B8FF', ICONS['users']),
+        'p-intake.svg': project('Intake &amp; Case Registry', 'NGO · UKRAINE',
+            ['Request intake, case database and statistics for a', 'Ukrainian public organisation. Two-way sync with', 'Google Sheets, shared PostgreSQL on Railway.'],
+            ['Apps Script', 'Sheets', 'PostgreSQL', 'Netlify'], '#F3B6C8', ICONS['form']),
+        'p-jobs.svg': project('Multilingual Job Board', 'HR · POLAND',
+            ['70+ live vacancies in five languages, search-first', 'layout, salary calculator and one-tap WhatsApp /', 'Telegram contact for candidates.'],
+            ['HTML', 'CSS', 'JavaScript', '5 languages'], '#8FB0FF', ICONS['globe']),
+        'p-sacred.svg': project('sacred1rust', 'AFTER HOURS · RUST',
+            ['Studying how a classic action-RPG, Sacred Gold,', 'can live again on modern hardware: a Rust + Bevy', 'engine workspace based on OpenSacred.'],
+            ['Rust', 'Bevy', 'Reverse engineering'], '#3D7BFF', ICONS['sword']),
+        'p-stream.svg': project('Stream Overlays', 'CREATOR TOOLS',
+            ['Custom OBS overlays for live streams on Tango:', 'animated alerts for gifts and new viewers in the', 'NINE TAILS visual language.'],
+            ['OBS', 'JavaScript', 'CSS animation'], '#FFB3A3', ICONS['cast']),
+    }
+    files.update(projects)
+    for n, s in files.items():
+        with open(os.path.join(OUT, n), 'w') as f:
+            f.write(s)
+        print(n, len(s) // 1024, 'KB')

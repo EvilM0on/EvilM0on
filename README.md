@@ -1,16 +1,86 @@
-## Hi there 👋
+<a href="https://github.com/EvilM0on">
+  <img src="./assets/banner.svg" alt="Ihor Butenko · Lawyer × Full-stack Developer · NINE TAILS web studio" width="100%">
+</a>
 
-<!--
-**EvilM0on/EvilM0on** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+  <img src="https://img.shields.io/badge/based_in-Warsaw,_Poland-FF9E8A?style=for-the-badge&labelColor=140B10" alt="Based in Warsaw, Poland">
+  <img src="https://img.shields.io/badge/status-open_to_projects-3D7BFF?style=for-the-badge&labelColor=140B10" alt="Open to projects">
+  <a href="https://www.facebook.com/profile.php?id=61584933002822"><img src="https://img.shields.io/badge/Facebook-Ihor_Butenko-A9A6FF?style=for-the-badge&logo=facebook&logoColor=white&labelColor=140B10" alt="Facebook"></a>
+  <img src="https://komarev.com/ghpvc/?username=EvilM0on&label=profile%20views&color=6A2817&style=for-the-badge" alt="Profile views">
+</p>
 
-Here are some ideas to get you started:
+<img src="./assets/terminal.svg" alt="whoami: Ihor Butenko, a lawyer who ships production software" width="100%">
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<img src="./assets/metrics.svg" alt="30k+ lines of TypeScript · 4 chat channels in one inbox · 3 CRM and intake systems · 5 UI languages" width="100%">
+
+## 🦊 Featured work
+
+I build software for businesses where paperwork, deadlines and people meet: law firms, recruitment agencies and public organisations. Most of it is client work, so the code is private, and a live demo is available on request.
+
+<table>
+  <tr>
+    <td width="50%"><img src="./assets/p-legal.svg" alt="Legalization CRM" width="100%"></td>
+    <td width="50%"><img src="./assets/p-moonspace.svg" alt="MOONSPACE recruitment CRM" width="100%"></td>
+  </tr>
+  <tr>
+    <td>🔒 Private · demo on request</td>
+    <td>🔒 Private · demo on request</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="./assets/p-intake.svg" alt="Intake and case registry" width="100%"></td>
+    <td width="50%"><a href="https://ralen-group-vacancies.netlify.app/"><img src="./assets/p-jobs.svg" alt="Multilingual job board" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td>🔒 Private · built for a Ukrainian NGO</td>
+    <td>🌐 <a href="https://ralen-group-vacancies.netlify.app/">Live site</a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/p-sacred.svg" alt="sacred1rust" width="100%"></a></td>
+    <td width="50%"><img src="./assets/p-stream.svg" alt="Stream overlays" width="100%"></td>
+  </tr>
+  <tr>
+    <td>🦀 <a href="https://github.com/EvilM0on/sacred1rust">EvilM0on/sacred1rust</a></td>
+    <td>🎥 OBS overlays for Tango streams</td>
+  </tr>
+</table>
+
+<details>
+<summary><b>What's inside the flagship CRM</b></summary>
+<br>
+
+| Area | What it does |
+|---|---|
+| **Leads** | Queue, funnel, touch history and SLA timers; leads arrive from Meta Lead Ads and messengers |
+| **Communication** | Telegram, WhatsApp, Android SMS and email in one inbox, with message translation |
+| **Cases** | Stages from first contact to the residence card, deadlines, filings, documents with OCR |
+| **Money** | Payments and instalments per case |
+| **Security** | Server-side permissions per role, 2FA, brute-force protection, audit log |
+| **Reliability** | Realtime sync over WebSocket, offline queue, IndexedDB cache, backups to Google Drive three times a day |
+| **Privacy** | GDPR / RODO by design: DPIA, data-subject request flow, retention rules |
+| **Stack** | TypeScript, Node.js 22, Express, PostgreSQL, React 19, Vite, deployed on Railway |
+
+</details>
+
+## 🧰 Toolbox
+
+<img src="./assets/stack.svg" alt="Tech stack: TypeScript, React, Node.js, PostgreSQL, WebSocket, Telegram, WhatsApp, Railway, Netlify, Rust and more" width="100%">
+
+## 🎓 Education & path
+
+<img src="./assets/journey.svg" alt="LLM in AI, Digital and Cyber Law at Edge Hill University; Master of Law at Yaroslav Mudryi National Law University; founder of NINE TAILS" width="100%">
+
+## 🐍 Activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/EvilM0on/EvilM0on/output/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/EvilM0on/EvilM0on/output/snake-light.svg">
+  <img alt="Contribution snake" src="https://raw.githubusercontent.com/EvilM0on/EvilM0on/output/snake-dark.svg" width="100%">
+</picture>
+
+<br>
+
+<a href="https://www.facebook.com/profile.php?id=61584933002822">
+  <img src="./assets/footer.svg" alt="Got a process that lives in spreadsheets? Let's turn it into a product your team actually enjoys using. NINE TAILS, Warsaw" width="100%">
+</a>
+
+<p align="center"><sub>Artwork: the NINE TAILS fox, an original mascot. Illustrations made with Gemini, layout and animation hand-coded in SVG.</sub></p>
