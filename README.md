@@ -24,32 +24,32 @@ Every system I make rests on **four principles of equal weight: efficiency, conv
 I build software for businesses where paperwork, deadlines and people meet: law firms, recruitment agencies and public organisations. Most of it is client work, so the code is private, and a live demo is available on request.
 
 <p align="center">
-  <img src="./assets/cards7/legalization-crm.svg" alt="Legalization CRM" width="100%">
+  <img src="./assets/cards8/legalization-crm.svg" alt="Legalization CRM" width="100%">
   <br><sub>🔒 Private · demo on request</sub>
 </p>
 
 <p align="center">
-  <img src="./assets/cards7/moonspace.svg" alt="MOONSPACE recruitment CRM" width="100%">
+  <img src="./assets/cards8/moonspace.svg" alt="MOONSPACE recruitment CRM" width="100%">
   <br><sub>🔒 Private · demo on request</sub>
 </p>
 
 <p align="center">
-  <img src="./assets/cards7/intake-registry.svg" alt="Intake and case registry" width="100%">
+  <img src="./assets/cards8/intake-registry.svg" alt="Intake and case registry" width="100%">
   <br><sub>🔒 Private · built for a Ukrainian NGO</sub>
 </p>
 
 <p align="center">
-  <a href="https://ralen-group-vacancies.netlify.app/"><img src="./assets/cards7/job-board.svg" alt="Multilingual job board" width="100%"></a>
-  <br><sub>🌐 <a href="https://ralen-group-vacancies.netlify.app/">Live site</a></sub>
+  <a href="https://t.me/thedoorsisalwaysopen"><img src="./assets/cards8/job-board.svg" alt="Multilingual job board" width="100%"></a>
+  <br><sub>🎬 Demo on request · Telegram <a href="https://t.me/thedoorsisalwaysopen">@thedoorsisalwaysopen</a></sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/cards7/sacred-on-rust.svg" alt="Sacred on Rust" width="100%"></a>
+  <a href="https://github.com/EvilM0on/sacred1rust"><img src="./assets/cards8/sacred-on-rust.svg" alt="Sacred on Rust" width="100%"></a>
   <br><sub>🦀 <a href="https://github.com/EvilM0on/sacred1rust">EvilM0on/sacred1rust</a></sub>
 </p>
 
 <p align="center">
-  <img src="./assets/cards7/stream-overlays.svg" alt="Stream overlay packs for Twitch, YouTube, Kick and TikTok Live" width="100%">
+  <img src="./assets/cards8/stream-overlays.svg" alt="Stream overlay packs for Twitch, YouTube, Kick and TikTok Live" width="100%">
   <br><sub>🎥 Overlay kits for every streaming platform</sub>
 </p>
 
